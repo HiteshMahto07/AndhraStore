@@ -10,7 +10,7 @@ import { useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { isAdminRequest, isAdminConfigured } from '@/lib/adminAuth';
-import { listOrders, isOrdersDbConfigured } from '@/lib/orders';
+import { listOrders, isOrdersDbConfigured, ordersDbKeyProblem, ordersDbProjectRef } from '@/lib/orders';
 
 const LIMIT = 300;
 
@@ -29,8 +29,13 @@ export async function getServerSideProps({ req, res }) {
   if (!isAdminConfigured()) return { props: { setupError: 'ADMIN_PASSWORD is not set in the environment variables.' } };
   if (!isAdminRequest(req))  return { redirect: { destination: '/admin/login', permanent: false } };
   if (!isOrdersDbConfigured()) {
-    return { props: { setupError: 'Orders database is not connected. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel and redeploy.' } };
+    return { props: { setupError: 'Orders database is not connected: SUPABASE_URL and/or SUPABASE_SERVICE_ROLE_KEY are missing on the live site. In Vercel, add both for the Production environment, then redeploy (env changes only apply after a redeploy).' } };
   }
+  const keyProblem = ordersDbKeyProblem();
+  if (keyProblem) {
+    return { props: { setupError: `SUPABASE_SERVICE_ROLE_KEY is the wrong key: ${keyProblem}. Orders cannot be saved with it. In Supabase → Project Settings → API keys, copy the service_role key (eyJ…) or a secret key (sb_secret_…), replace it in Vercel (Production), then redeploy.` } };
+  }
+  const dbProject = ordersDbProjectRef();
 
   try {
     const rows = await listOrders({ limit: LIMIT });
@@ -39,11 +44,25 @@ export async function getServerSideProps({ req, res }) {
       createdLabel: fmtDate(o.created_at),
       paidLabel   : fmtDate(o.paid_at),
     }));
-    return { props: { orders, limit: LIMIT } };
+    return { props: { orders, limit: LIMIT, dbProject } };
   } catch (err) {
     console.error('[admin] load orders failed', err.message);
-    return { props: { loadError: 'Could not load orders from the database. Check the Supabase keys and that supabase/orders.sql was run.' } };
+    return { props: { loadError: explainLoadError(err.message), dbProject } };
   }
+}
+
+// Turns a Supabase/network error into a fix staff can pass on.
+function explainLoadError(msg = '') {
+  if (/PGRST205|42P01|does not exist|Could not find the table/i.test(msg)) {
+    return 'The "orders" table does not exist in this Supabase project. Run supabase/orders.sql in Supabase → SQL Editor.';
+  }
+  if (/→ 401|→ 403|Invalid API key|JWT/i.test(msg)) {
+    return 'Supabase rejected the key. Check that SUPABASE_SERVICE_ROLE_KEY belongs to the same project as SUPABASE_URL, then redeploy.';
+  }
+  if (/fetch failed|ENOTFOUND|getaddrinfo|Invalid URL/i.test(msg)) {
+    return 'Could not reach Supabase. Check SUPABASE_URL (it should look like https://xxxx.supabase.co) and that the project is not paused.';
+  }
+  return `Could not load orders from the database (${msg.slice(0, 200)}).`;
 }
 
 const STATUS = {
@@ -133,7 +152,7 @@ function OrderCard({ o }) {
   );
 }
 
-export default function AdminOrders({ orders = [], limit, setupError, loadError }) {
+export default function AdminOrders({ orders = [], limit, setupError, loadError, dbProject }) {
   const router = useRouter();
   const [showPending, setShowPending] = useState(false);
 
@@ -195,7 +214,10 @@ export default function AdminOrders({ orders = [], limit, setupError, loadError 
               </label>
 
               {visible.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-500">No orders yet.</p>
+                <p className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-500">
+                  No orders yet. If an order was placed after this page was set up, check that this is the right Supabase
+                  project (shown below) and ask the developer to search Vercel logs for &quot;[cod-order] save failed&quot;.
+                </p>
               ) : (
                 <div className="space-y-3">
                   {visible.map((o) => <OrderCard key={o.id} o={o} />)}
@@ -206,6 +228,10 @@ export default function AdminOrders({ orders = [], limit, setupError, loadError 
                 <p className="mt-4 text-center text-xs text-gray-400">Showing the latest {limit} records.</p>
               )}
             </>
+          )}
+
+          {dbProject && (
+            <p className="mt-6 text-center text-xs text-gray-400">Database: Supabase project <code>{dbProject}</code></p>
           )}
         </div>
       </main>

@@ -25,7 +25,10 @@ export default async function handler(req, res) {
   const { customer, error } = cleanCustomer(rawCustomer);
   if (error) return res.status(400).json({ error });
 
-  if (!isOrdersDbConfigured()) return res.status(202).json({ saved: false });
+  if (!isOrdersDbConfigured()) {
+    console.error('[cod-order] save failed', orderId, 'SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set on this deployment');
+    return res.status(202).json({ saved: false });
+  }
 
   try {
     const totals = calcServerTotals(cartItems);
