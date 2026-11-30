@@ -17,7 +17,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { X, ShoppingBag } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useCart, buildWhatsAppUrl } from '@/context/CartContext';
+import { useCart } from '@/context/CartContext';
 import { pushBeginCheckout, pushViewCart } from '@/lib/analytics';
 import { calcDelivery, DELIVERY_THRESHOLD, DELIVERY_NUDGE_AT } from '@/lib/checkout';
 import { drawerSlide } from '@/lib/motion';
@@ -222,16 +222,6 @@ export default function CartDrawer() {
                 </svg>
               </button>
 
-              {/* Secondary CTA — WhatsApp checkout */}
-              <a
-                href={buildWhatsAppUrl(cartItems, cartTotal)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 bg-green-600 text-white py-3 rounded-xl text-sm font-semibold hover:bg-green-700 transition-colors"
-              >
-                <WhatsAppIcon />
-                Order via WhatsApp
-              </a>
 
               {/* Clear cart — subtle, below the primary CTA */}
               <button
