@@ -21,7 +21,9 @@
  */
 
 import crypto from 'crypto';
-import { markOrderPaid, isOrdersDbConfigured } from '@/lib/orders';
+import { markOrderPaid, isOrdersDbConfigured, cleanCustomer } from '@/lib/orders';
+import { validateCartItems, calcServerTotals } from '@/lib/checkout';
+import { sendPurchaseEvent, readMetaContext } from '@/lib/metaCapi';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -73,6 +75,27 @@ export default async function handler(req, res) {
       }
     }
     // TODO: send confirmation email via Resend
+
+    // Meta Conversions API Purchase — server copy of the browser Pixel event
+    // (same event id = razorpay_order_id). Only after the signature check, so
+    // only genuine payments count. Best-effort: never fails the payment.
+    const { cartItems, customer: rawCustomer } = req.body;
+    if (!validateCartItems(cartItems)) {
+      try {
+        const totals = calcServerTotals(cartItems);
+        await sendPurchaseEvent({
+          req,
+          orderId    : razorpay_order_id,
+          totals,
+          value      : totals.total,
+          customer   : cleanCustomer(rawCustomer).customer || {},
+          meta       : readMetaContext(req.body),
+          paymentType: 'razorpay',
+        });
+      } catch (metaErr) {
+        console.error('[verify-payment] meta capi skipped', razorpay_order_id, metaErr.message);
+      }
+    }
 
     return res.status(200).json({
       success  : true,
