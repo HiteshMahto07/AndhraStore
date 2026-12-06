@@ -27,6 +27,14 @@ import { useCart } from '@/context/CartContext';
 import { calcTotals, calcDelivery, buildCODWhatsAppUrl, DELIVERY_THRESHOLD, COD_CHARGE } from '@/lib/checkout';
 import { pushAddShippingInfo, pushAddPaymentInfo, pushPurchase, pushOrderPlaced, pushPaymentFailed } from '@/lib/analytics';
 import { SITE_URL } from '@/lib/seo';
+import { hasMarketingConsent } from '@/lib/gtm';
+import { getFbcValue } from '@/lib/attribution';
+
+// Sent with the order so the server-side Meta Conversions API event
+// (lib/metaCapi.js) follows the visitor's consent and keeps the ad click id.
+function metaContext() {
+  return { consent: hasMarketingConsent(), fbc: getFbcValue(), url: window.location.href };
+}
 
 // ─── Razorpay SDK dynamic loader ─────────────────────────────────────────────
 
@@ -172,6 +180,9 @@ export default function CheckoutPage() {
               razorpay_payment_id : response.razorpay_payment_id,
               razorpay_order_id   : response.razorpay_order_id,
               razorpay_signature  : response.razorpay_signature,
+              cartItems,
+              customer            : form,
+              meta                : metaContext(),
             }),
           });
           const vData = await vRes.json();
@@ -246,7 +257,7 @@ export default function CheckoutPage() {
       fetch('/api/cod-order', {
         method   : 'POST',
         headers  : { 'Content-Type': 'application/json' },
-        body     : JSON.stringify({ orderId, cartItems, customer: form }),
+        body     : JSON.stringify({ orderId, cartItems, customer: form, meta: metaContext() }),
         keepalive: true,
       }).catch(() => {});
     } catch { /* never block the order */ }
