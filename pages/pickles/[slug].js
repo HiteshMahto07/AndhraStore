@@ -103,11 +103,19 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
 
-  // Fires once per product-page view, on mount only.
+  // Fires once per product-page view, on mount only. The pouch landing page
+  // (?packaging=pouch) reports the pouch item, so the id/price match the
+  // Meta/Google feed entry the shopper clicked ("Mango-pouch", pouch price).
   useEffect(() => {
-    pushViewItem({ type, name: pickle.name, category: 'Pickles', unitPrice: pickle.amount });
+    pushViewItem({
+      type,
+      packaging: initialPackaging,
+      name: pickle.name,
+      category: 'Pickles',
+      unitPrice: packagingPrice(pickle, initialPackaging),
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [type]);
+  }, [type, initialPackaging]);
 
   const handleAddToCart = () => {
     const unitPriceMap   = { '250': packPrice, '500': packPrice * 2, '1': packPrice * 4 };
