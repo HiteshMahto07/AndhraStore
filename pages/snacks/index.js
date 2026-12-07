@@ -204,7 +204,7 @@ export default function SnacksPage() {
             {[
               { icon: '🫙', title: 'No Preservatives', desc: 'All snacks made fresh with no artificial additives or preservatives.' },
               { icon: '🌾', title: 'Traditional Recipes', desc: 'Authentic Andhra recipes passed down through generations in East Godavari.' },
-              { icon: '🚚', title: 'Pan-India Delivery', desc: 'Ships across India in 2–4 business days. Packed to preserve freshness.' },
+              { icon: '🚚', title: 'Pan-India Delivery', desc: 'Delivered across India in 3–7 days. Packed to preserve freshness.' },
             ].map(card => (
               <div key={card.title} className="bg-white rounded-xl border border-gray-100 p-5 flex gap-4">
                 <span className="text-2xl flex-shrink-0">{card.icon}</span>

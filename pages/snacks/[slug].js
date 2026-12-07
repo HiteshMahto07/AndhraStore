@@ -24,7 +24,7 @@ export async function getStaticProps({ params }) {
 }
 
 const TRUST_BADGES = [
-  { icon: '🚚', label: 'Free Delivery',      sub: 'Pan-India' },
+  { icon: '🚚', label: 'Free Delivery',      sub: 'On orders of ₹999+' },
   { icon: '✅', label: 'No Preservatives',   sub: 'Verified Ingredients' },
   { icon: '🏺', label: 'Handcrafted',         sub: 'Small Batch' },
   { icon: '↩️', label: '7-Day Returns',       sub: 'Easy Policy' },
@@ -77,7 +77,7 @@ export default function SnackDetail({ item }) {
     { q: `Is ${item.name} made with artificial preservatives?`,
       a: `No. ${item.name} is made with traditional methods and natural ingredients only. No artificial preservatives, colors, or flavor enhancers are used.` },
     { q: `How is ${item.name} shipped?`,
-      a: "We ship pan-India via courier. Delivery takes 2–4 business days. Products are carefully packed to maintain freshness and prevent breakage during transit." },
+      a: "We ship pan-India via courier. Orders are dispatched in 1–2 days and delivered in 3–7 days. Products are carefully packed to maintain freshness and prevent breakage during transit." },
   ]);
 
   const handleAddToCart = () => {
@@ -216,7 +216,7 @@ export default function SnackDetail({ item }) {
                   <span className="text-sm text-gray-400 line-through">₹{Math.round(origPrice * qty)}</span>
                   <span className="text-xs font-bold text-green-600 bg-green-100 px-2 py-0.5 rounded-md">{discount}% OFF</span>
                 </div>
-                <p className="text-[11px] text-gray-500">Inclusive of all taxes · Free delivery</p>
+                <p className="text-[11px] text-gray-500">Inclusive of all taxes · Free delivery above ₹999</p>
               </div>
 
               {/* Short desc */}

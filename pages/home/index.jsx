@@ -36,12 +36,12 @@ const vegPickles = ['Mango', 'Gongura', 'Garlic', 'Ginger'].map((type) => toCard
 const featuredReviews = [PRODUCT_REVIEWS.Mango[0], PRODUCT_REVIEWS.Chicken[0], PRODUCT_REVIEWS.Gongura[0]];
 
 const pageTitle = 'Andhra Pickles Online - Authentic & Homemade | Andhra Store';
-const pageDesc = 'Shop authentic Andhra pickles online - Mango Avakaya, Gongura, Chicken & 11 more. Handcrafted in East Godavari. No preservatives. Free delivery across India.';
+const pageDesc = 'Shop authentic Andhra pickles online - Mango Avakaya, Gongura, Chicken & 11 more. Made in Daman from East Godavari recipes. No preservatives. Free delivery above ₹999.';
 const breadcrumbSchema = buildBreadcrumbSchema([{ name: 'Home', item: `${SITE_URL}/home` }]);
 const faqSchema = buildFaqSchema([
   { q: 'What are Andhra pickles?', a: 'Andhra pickles, called pachadi in Telugu, are traditional South Indian pickles made with regional spices, cold-pressed oils, and authentic family recipes from Andhra Pradesh, distinct from mass-produced, vinegar-based pickles.' },
   { q: 'Do Andhra Store pickles contain preservatives?', a: 'No. All Andhra Store pickles, podi, snacks and sweets are made without artificial preservatives, colors, or flavor enhancers; cold-pressed oil and traditional spicing are used as natural preservation methods.' },
-  { q: 'Is Cash on Delivery available, and what are the delivery charges?', a: 'Yes. We ship pan-India in 2-4 business days. Delivery is free on orders above ₹999, with small charges below that threshold. Cash on Delivery is available with an additional ₹99 COD charge.' },
+  { q: 'Is Cash on Delivery available, and what are the delivery charges?', a: 'Yes. We ship pan-India: orders are dispatched in 1–2 days and delivered in 3–7 days. Delivery is free on orders of ₹999 and above, ₹60 for ₹500 to ₹998, and ₹100 under ₹500. Cash on Delivery is available with an additional ₹99 COD charge.' },
   { q: 'What is the return policy for Andhra Store pickles?', a: 'As food products, pickles are not returnable for a change of mind, but we offer a replacement or refund within 7 days of delivery for damaged, wrong, or missing items.' },
   { q: 'Where is Andhra Store based?', a: 'Andhra Store was founded in 2023 by a family from Rajahmundry, East Godavari, and now operates from Daman, shipping pickles, podi, snacks and sweets pan-India.' },
 ]);
@@ -111,7 +111,7 @@ export default function HomePage() {
             {[
               { icon: HandHeart, title: 'Handmade', copy: 'Traditional recipes' },
               { icon: Leaf, title: 'No Preservatives', copy: 'Pure and natural' },
-              { icon: Truck, title: 'Pan-India Delivery', copy: 'Ships in 2-4 business days' },
+              { icon: Truck, title: 'Pan-India Delivery', copy: 'Delivered in 3–7 days' },
               { icon: Star, title: 'Customer Rating', copy: 'Mango Avakaya: 4.9/5' },
             ].map(({ icon: Icon, title, copy }) => (
               <div key={title} className="flex items-center gap-3 border-white/10 lg:border-r lg:last:border-r-0">

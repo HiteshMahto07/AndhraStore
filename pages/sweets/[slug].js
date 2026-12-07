@@ -24,7 +24,7 @@ export async function getStaticProps({ params }) {
 }
 
 const TRUST_BADGES = [
-  { icon: '🚚', label: 'Free Delivery',      sub: 'Pan-India' },
+  { icon: '🚚', label: 'Free Delivery',      sub: 'On orders of ₹999+' },
   { icon: '🍯', label: 'Pure Ingredients',   sub: 'No Refined Sugar*' },
   { icon: '🏺', label: 'Handcrafted',         sub: 'Small Batch' },
   { icon: '↩️', label: '7-Day Returns',       sub: 'Easy Policy' },
@@ -77,7 +77,7 @@ export default function SweetDetail({ item }) {
     { q: `Does ${item.name} use refined sugar?`,
       a: "Most of our Andhra sweets use unrefined jaggery (bellam) as the primary sweetener rather than refined white sugar — preserving the molasses, minerals, and complex flavor of traditional recipes." },
     { q: `How is ${item.name} shipped without damage?`,
-      a: "We pack all sweets with bubble wrap and rigid outer packaging to prevent breakage during transit. Pan-India delivery in 2–4 business days." },
+      a: "We pack all sweets with bubble wrap and rigid outer packaging to prevent breakage during transit. Orders are dispatched in 1–2 days and delivered across India in 3–7 days." },
   ]);
 
   const handleAddToCart = () => {
@@ -220,7 +220,7 @@ export default function SweetDetail({ item }) {
                   <span className="text-sm text-gray-400 line-through">₹{Math.round(origPrice * qty)}</span>
                   <span className="text-xs font-bold text-green-600 bg-green-100 px-2 py-0.5 rounded-md">{discount}% OFF</span>
                 </div>
-                <p className="text-[11px] text-gray-500">Inclusive of all taxes · Free delivery</p>
+                <p className="text-[11px] text-gray-500">Inclusive of all taxes · Free delivery above ₹999</p>
               </div>
 
               {/* Short desc */}

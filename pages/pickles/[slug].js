@@ -461,7 +461,7 @@ export default function PickleDetail({ type, pickle }) {
                 {[
                   { label: '250g Base',         icon: '⚖️' },
                   { label: 'No Preservatives',  icon: '✅' },
-                  { label: '2–4 Day Delivery',  icon: '🚚' },
+                  { label: '3–7 Day Delivery',  icon: '🚚' },
                   { label: attrs.oilType || 'Cold-Pressed Oil', icon: '🫙' },
                   { label: 'COD Available (+₹99)', icon: '💵' },
                 ].map((a) => (

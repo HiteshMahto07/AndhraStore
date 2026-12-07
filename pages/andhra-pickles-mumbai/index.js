@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = "Buy Andhra Pickles in Mumbai — Home Delivery | Andhra Store";
-const pageDesc = "Order authentic Andhra pickles with delivery to Mumbai. Mango Avakaya, Gongura Pachadi, Chicken Pickle & 11 more. Handcrafted in Daman. No preservatives. Free shipping.";
+const pageDesc = "Order authentic Andhra pickles with delivery to Mumbai. Mango Avakaya, Gongura Pachadi, Chicken Pickle & 11 more. Handcrafted in Daman. No preservatives. Free shipping above ₹999.";
 const pageUrl = `${SITE_URL}/andhra-pickles-mumbai`;
 
 const featuredProducts = [
@@ -27,15 +27,15 @@ const mumbaiAreas = [
 const faqs = [
   {
     q: 'Do you deliver Andhra pickles to Mumbai?',
-    a: 'Yes, we deliver to all areas across Mumbai including Andheri, Bandra, Borivali, Dadar, Thane, and Navi Mumbai. Orders are dispatched within 24 hours from our store in Daman.',
+    a: 'Yes, we deliver to all areas across Mumbai including Andheri, Bandra, Borivali, Dadar, Thane, and Navi Mumbai. Orders are dispatched within 1–2 days from our store in Daman.',
   },
   {
     q: 'How long does delivery from Daman to Mumbai take?',
-    a: 'Our store in Nani Daman is approximately 180 km from Mumbai. Most orders arrive in 1–3 business days via our courier partners.',
+    a: 'Our store in Nani Daman is approximately 180 km from Mumbai. Orders arrive in 3–7 days via our courier partners.',
   },
   {
     q: 'What is the shipping charge for Mumbai delivery?',
-    a: 'We offer free pan-India delivery on all orders. Mumbai customers pay no extra shipping charge.',
+    a: 'Shipping is free on orders of ₹999 and above. Smaller orders pay ₹60 (₹500 to ₹998) or ₹100 (under ₹500).',
   },
   {
     q: 'Which Andhra pickles are most popular among Mumbai customers?',
@@ -116,7 +116,7 @@ const trustBadges = [
   },
   {
     text: 'Free Delivery',
-    sub: 'Pan-India including Mumbai',
+    sub: 'On orders of ₹999+',
     icon: (
       <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
@@ -201,7 +201,7 @@ export default function MumbaiPage() {
             Authentic Andhra Pickles<br />Delivered to Mumbai
           </h1>
           <p className="text-olive-200 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
-            Handcrafted at our store in Nani Daman — just 180 km from Mumbai. Mango Avakaya, Gongura Pachadi, Chicken Pickle &amp; 11 more varieties. No preservatives. Free shipping.
+            Handcrafted at our store in Nani Daman — just 180 km from Mumbai. Mango Avakaya, Gongura Pachadi, Chicken Pickle &amp; 11 more varieties. No preservatives. Free shipping above ₹999.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">
@@ -253,9 +253,9 @@ export default function MumbaiPage() {
           />
           <div className="grid sm:grid-cols-3 gap-4 mb-8">
             {[
-              { title: 'Delivery Time', value: '1–3 Business Days', sub: 'From Daman to Mumbai' },
-              { title: 'Shipping Charge', value: 'Free', sub: 'On all orders to Mumbai' },
-              { title: 'Dispatch', value: 'Within 24 Hours', sub: 'Of order confirmation' },
+              { title: 'Delivery Time', value: '3–7 Days', sub: 'From Daman to Mumbai' },
+              { title: 'Shipping Charge', value: 'Free above ₹999', sub: '₹60–₹100 on smaller orders' },
+              { title: 'Dispatch', value: '1–2 Days', sub: 'After order confirmation' },
             ].map((d) => (
               <div key={d.title} className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 text-center">
                 <p className="text-[11px] font-bold text-olive-600 uppercase tracking-wider mb-1">{d.title}</p>

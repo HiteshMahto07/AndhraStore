@@ -12,12 +12,9 @@ import {
   ORGANIZATION_SCHEMA,
   WEBSITE_SCHEMA,
   MERCHANT_RETURN_POLICY_SCHEMA,
-  SHIPPING_DETAILS,
 } from '@/lib/schema';
-
-// Shipping policy needs @context for standalone injection;
-// the object itself is also referenced by @id from every product offer.
-const SHIPPING_SCHEMA = { "@context": "https://schema.org", ...SHIPPING_DETAILS };
+// Shipping details are built per product offer (lib/schema.js buildShippingDetails),
+// because the rate depends on order value.
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
@@ -79,9 +76,7 @@ export default function App({ Component, pageProps }) {
         <meta name="apple-mobile-web-app-title" content="Andhra Store" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA)           }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA)               }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(MERCHANT_RETURN_POLICY_SCHEMA) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SHIPPING_SCHEMA)              }} />
-      </Head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(MERCHANT_RETURN_POLICY_SCHEMA) }} />      </Head>
 
       <Component {...pageProps} />
 

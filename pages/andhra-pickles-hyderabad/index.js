@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Hyderabad — Order Online | Andhra Store';
-const pageDesc  = 'Order authentic Andhra pickles with delivery to Hyderabad. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Handcrafted in Daman with no preservatives. Free shipping. 3-4 day delivery.';
+const pageDesc  = 'Order authentic Andhra pickles with delivery to Hyderabad. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Handcrafted in Daman with no preservatives. Free shipping above ₹999. 3–7 day delivery.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-hyderabad`;
 
 const featuredProducts = [
@@ -21,7 +21,7 @@ const featuredProducts = [
 const cityAreas = ['Banjara Hills', 'Jubilee Hills', 'Madhapur', 'Gachibowli', 'Kondapur', 'Kukatpally', 'Secunderabad', 'Ameerpet', 'Begumpet', 'Hitech City', 'Manikonda', 'Miyapur', 'LB Nagar'];
 
 const faqs = [
-  { q: 'How long does delivery to Hyderabad take?', a: 'Hyderabad is about 1,100 km from our store in Nani Daman. Orders typically arrive in 3 to 4 business days via courier. We dispatch within 24 hours of confirmation.' },
+  { q: 'How long does delivery to Hyderabad take?', a: 'Hyderabad is about 1,100 km from our store in Nani Daman. We dispatch orders within 1–2 days of confirmation, and delivery takes 3–7 days.' },
   { q: 'I am from Andhra — will this taste like home?', a: 'Our recipes are from East Godavari — avakaya made with raw mangoes, gongura with real sorrel leaves, spice mix ground in the traditional way. We hear this from Andhra customers most often.' },
   { q: 'Do you use Guntur chillies specifically?', a: 'Yes. All our pickle spice blends use Guntur red chilli. We do not substitute with generic chilli powder. The heat and flavour profile is specifically Andhra.' },
   { q: 'Do you deliver to Secunderabad and surrounding areas?', a: 'Yes — we deliver to Secunderabad, Kukatpally, Miyapur and all areas within the greater Hyderabad region via courier.' },
@@ -128,7 +128,7 @@ export default function HyderabadPage() {
             Authentic Andhra Pickles<br />Delivered to Hyderabad
           </h1>
           <p className="text-olive-200 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
-            You know what real avakaya and gongura tastes like. So do we. Made in Nani Daman from the same East Godavari recipes. Orders delivered to Hyderabad in 3 to 4 business days.
+            You know what real avakaya and gongura tastes like. So do we. Made in Nani Daman from the same East Godavari recipes. Orders delivered to Hyderabad in 3–7 days.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">Shop All Pickles</Link>
@@ -141,8 +141,8 @@ export default function HyderabadPage() {
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
           <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
-          <div><p className="font-semibold">3-4 Business Days</p><p className="text-white/60">Hyderabad — 1100 km away</p></div>
-          <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On all orders</p></div>
+          <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Hyderabad — 1100 km away</p></div>
+          <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
       </div>
 
@@ -162,9 +162,9 @@ export default function HyderabadPage() {
           <SectionHeading label="Delivery" title='Hyderabad Delivery Info' id="delivery-heading" />
           <div className="grid sm:grid-cols-3 gap-4 mb-8">
             {[
-              { title: 'Delivery Time',   value: '3-4 Business Days', sub: 'Daman to Hyderabad — 1100 km' },
-              { title: 'Shipping Charge', value: 'Free', sub: 'On all orders to Hyderabad' },
-              { title: 'Dispatch',        value: 'Within 24 Hours', sub: 'Of order confirmation' },
+              { title: 'Delivery Time',   value: '3–7 Days', sub: 'Daman to Hyderabad — 1100 km' },
+              { title: 'Shipping Charge', value: 'Free above ₹999', sub: '₹60–₹100 on smaller orders' },
+              { title: 'Dispatch',        value: '1–2 Days', sub: 'After order confirmation' },
             ].map((d) => (
               <div key={d.title} className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 text-center">
                 <p className="text-[11px] font-bold text-olive-600 uppercase tracking-wider mb-1">{d.title}</p>
@@ -192,7 +192,7 @@ export default function HyderabadPage() {
               { title: 'East Godavari Recipes', desc: 'Our founders are from Rajahmundry. The recipes for avakaya, gongura and kodi karam have not been modified for commercial scaling. Same proportions, same process.' },
               { title: 'Guntur Chilli Only', desc: 'We use actual Guntur red chillies in all our pickles. The heat is different. Anyone from Andhra will notice the difference immediately.' },
               { title: 'No Preservatives', desc: 'Traditionally, Andhra pickles are preserved by salt and oil alone. That is how we make them. No sodium benzoate, no citric acid, no added colour.' },
-              { title: 'Ships to All of Hyderabad', desc: 'We deliver to all areas across Hyderabad and Secunderabad via our courier network. 3 to 4 days from Daman.' },
+              { title: 'Ships to All of Hyderabad', desc: 'We deliver to all areas across Hyderabad and Secunderabad via our courier network, 3–7 days from Daman.' },
             ].map((w) => (
               <div key={w.title} className="rounded-xl border border-gray-100 bg-gray-50 p-5">
                 <div className="w-8 h-1 bg-brand-500 rounded-full mb-3" />
@@ -234,7 +234,7 @@ export default function HyderabadPage() {
       <section className="section-pad bg-olive-800 text-white" aria-label="Order CTA">
         <div className="container-main text-center">
           <h2 className="text-2xl sm:text-3xl font-heading font-bold mb-3">Ready to Order?</h2>
-          <p className="text-olive-200 text-sm max-w-md mx-auto mb-6">Order today and get authentic Andhra flavours delivered to your Hyderabad address in 3 to 4 days.</p>
+          <p className="text-olive-200 text-sm max-w-md mx-auto mb-6">Order today and get authentic Andhra flavours delivered to your Hyderabad address in 3–7 days.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">Shop All Pickles</Link>
             <Link href="https://wa.me/918758302568" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">{whatsappIcon} Order via WhatsApp</Link>

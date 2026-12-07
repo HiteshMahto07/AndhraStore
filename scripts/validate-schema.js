@@ -34,9 +34,21 @@ const c = {
 // ─── Constants (mirrors lib/schema.js) ────────────────────────────────────────
 const SITE_URL    = 'https://andhrastore.com';
 const RETURN_ID   = `${SITE_URL}/#returnpolicy`;
-const SHIPPING_ID = `${SITE_URL}/#shippingpolicy`;
 const ORG_ID      = `${SITE_URL}/#organization`;
 const BRAND_ID    = `${SITE_URL}/#brand`;
+
+// Shipping rules (mirrors lib/shipping.js)
+const calcDelivery = (v) => (v >= 999 ? 0 : v >= 500 ? 60 : 100);
+const buildShippingDetails = (orderValue) => ({
+  '@type': 'OfferShippingDetails',
+  shippingRate: { '@type': 'MonetaryAmount', value: String(calcDelivery(orderValue)), currency: 'INR' },
+  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
+  deliveryTime: {
+    '@type': 'ShippingDeliveryTime',
+    handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
+    transitTime : { '@type': 'QuantitativeValue', minValue: 3, maxValue: 7, unitCode: 'DAY' },
+  },
+});
 
 // Rolling 12-month price validity — identical logic to lib/schema.js
 const PRICE_VALID_UNTIL = (() => {
@@ -129,7 +141,7 @@ function buildProductSchema({
       },
 
       hasMerchantReturnPolicy : { '@id': RETURN_ID   },
-      shippingDetails         : { '@id': SHIPPING_ID },
+      shippingDetails         : buildShippingDetails(basePrice),
 
       // Quantity-based price tiers — referenceQuantity.value = number of 250g packs
       priceSpecification: [

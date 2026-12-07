@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Pune — Order Online | Andhra Store';
-const pageDesc  = 'Order authentic Andhra pickles with delivery to Pune in 2 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no preservatives. Free shipping pan-India.';
+const pageDesc  = 'Order authentic Andhra pickles with delivery to Pune in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no preservatives. Free shipping above ₹999.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-pune`;
 
 const featuredProducts = [
@@ -21,9 +21,9 @@ const featuredProducts = [
 const cityAreas = ['Kothrud', 'Baner', 'Aundh', 'Wakad', 'Hinjewadi', 'Pimpri-Chinchwad', 'Hadapsar', 'Koregaon Park', 'Viman Nagar', 'Kharadi', 'Magarpatta', 'Sinhagad Road', 'Shivajinagar'];
 
 const faqs = [
-  { q: 'How long does delivery to Pune take?', a: 'Pune is about 330 km from our store in Nani Daman. Orders typically arrive in 2 business days via courier. We dispatch within 24 hours of confirmation.' },
+  { q: 'How long does delivery to Pune take?', a: 'Pune is about 330 km from our store in Nani Daman. We dispatch orders within 1–2 days of confirmation, and delivery takes 3–7 days.' },
   { q: 'Do you deliver to Pimpri-Chinchwad and Hinjewadi?', a: 'Yes — we deliver across Pune including Pimpri-Chinchwad, Hinjewadi, Baner, Wakad, Kothrud, Hadapsar and all other areas via courier.' },
-  { q: 'Is there a minimum order value for Pune delivery?', a: 'No minimum order. You can order a single jar and it ships free.' },
+  { q: 'Is there a minimum order value for Pune delivery?', a: 'No minimum order. You can order a single jar. Shipping is free on orders of ₹999 and above. Smaller orders pay ₹60 (₹500 to ₹998) or ₹100 (under ₹500).' },
   { q: 'Which pickle is most popular with Pune customers?', a: 'Chicken Pickle and Mango Avakaya are the most ordered in Pune. Gongura Pachadi gets regular reorders from customers who have moved from Andhra and Telangana.' },
   { q: 'Can I get a sampler to try before ordering more?', a: 'We do not have a fixed sampler pack but you can order any combination of jars. Ordering two or three varieties to try first is what most new customers do.' },
 ];
@@ -128,7 +128,7 @@ export default function PunePage() {
             Authentic Andhra Pickles<br />Delivered to Pune
           </h1>
           <p className="text-olive-200 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
-            We make and ship from Nani Daman. Pune orders typically arrive in 2 business days. Mango Avakaya, Gongura, Chicken and 13 more varieties — all made without preservatives.
+            We make and ship from Nani Daman. Pune orders arrive in 3–7 days. Mango Avakaya, Gongura, Chicken and 13 more varieties — all made without preservatives.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">Shop All Pickles</Link>
@@ -141,8 +141,8 @@ export default function PunePage() {
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
           <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
-          <div><p className="font-semibold">2 Business Days</p><p className="text-white/60">Pune — 330 km away</p></div>
-          <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On all orders</p></div>
+          <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Pune — 330 km away</p></div>
+          <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
       </div>
 
@@ -162,9 +162,9 @@ export default function PunePage() {
           <SectionHeading label="Delivery" title='Pune Delivery Info' id="delivery-heading" />
           <div className="grid sm:grid-cols-3 gap-4 mb-8">
             {[
-              { title: 'Delivery Time',   value: '2 Business Days', sub: 'Daman to Pune — 330 km' },
-              { title: 'Shipping Charge', value: 'Free', sub: 'On all orders to Pune' },
-              { title: 'Dispatch',        value: 'Within 24 Hours', sub: 'Of order confirmation' },
+              { title: 'Delivery Time',   value: '3–7 Days', sub: 'Daman to Pune — 330 km' },
+              { title: 'Shipping Charge', value: 'Free above ₹999', sub: '₹60–₹100 on smaller orders' },
+              { title: 'Dispatch',        value: '1–2 Days', sub: 'After order confirmation' },
             ].map((d) => (
               <div key={d.title} className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 text-center">
                 <p className="text-[11px] font-bold text-olive-600 uppercase tracking-wider mb-1">{d.title}</p>
