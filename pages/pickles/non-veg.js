@@ -27,7 +27,7 @@ const nonVegProducts = PickleData
 
 // Grid cards: each glass card, followed by a pouch card when the pickle has one.
 // The pouch card is the same product record with its pouch image, price and a
-// "#pouch" link; nonVegProducts (one entry per product) still feeds schema + analytics.
+// "?packaging=pouch" link; nonVegProducts (one entry per product) still feeds schema + analytics.
 const nonVegCards = nonVegProducts.flatMap((p) => {
   const product = PickleData.find((x) => x.type === p.type);
   if (!hasPouch(product)) return [p];
@@ -203,7 +203,7 @@ export default function NonVegPicklesPage() {
               const spiceDots = SPICE_DOTS[p.spiceLevel] || 2;
               const spiceColor= SPICE_COLORS[p.spiceLevel] || 'text-orange-500';
               const isPouch   = p.packaging === 'pouch';
-              const href      = `/pickles/${TYPE_TO_SLUG[p.type]}${isPouch ? '#pouch' : ''}`;
+              const href      = `/pickles/${TYPE_TO_SLUG[p.type]}${isPouch ? '?packaging=pouch' : ''}`;
               return (
                 <div key={isPouch ? `${p.type}-pouch` : p.type}
                   className="bg-white rounded-2xl border border-gray-100 overflow-hidden group hover:shadow-xl hover:border-gray-200 hover:-translate-y-1 transition-all duration-300"

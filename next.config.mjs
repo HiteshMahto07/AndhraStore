@@ -4,11 +4,24 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   async rewrites() {
-    return [
-      // Meta Commerce Manager product feed — public URL stays outside /api/
-      // (robots.txt disallows /api/). Handler: pages/api/meta-catalog.js
-      { source: '/meta-catalog.xml', destination: '/api/meta-catalog' },
-    ];
+    return {
+      beforeFiles: [
+        // Pouch landing URL used by product feeds and listing cards. Serves the
+        // pre-rendered pouch variant (pouch price, image and offer) while the
+        // address bar keeps /pickles/<slug>?packaging=pouch.
+        // Page: pages/pickles/[slug]/pouch.js
+        {
+          source: '/pickles/:slug',
+          has: [{ type: 'query', key: 'packaging', value: 'pouch' }],
+          destination: '/pickles/:slug/pouch',
+        },
+      ],
+      afterFiles: [
+        // Meta Commerce Manager product feed — public URL stays outside /api/
+        // (robots.txt disallows /api/). Handler: pages/api/meta-catalog.js
+        { source: '/meta-catalog.xml', destination: '/api/meta-catalog' },
+      ],
+    };
   },
   async redirects() {
     return [

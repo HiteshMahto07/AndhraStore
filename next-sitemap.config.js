@@ -21,6 +21,7 @@ module.exports = {
     '/pickleinfo',          // legacy 301 redirect — not a content page
     '/andhra-specials',     // 301 redirect → /snacks or /sweets — not a content page
     '/andhra-specials/*',   // legacy slug redirects
+    '/pickles/*/pouch',     // pouch variants, served at /pickles/<slug>?packaging=pouch (canonical = product page)
     '/_*',
   ],
 

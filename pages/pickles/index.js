@@ -32,7 +32,7 @@ const allProducts = PickleData.map(p => ({
 
 // Grid cards: each glass card, followed by a pouch card when the pickle has one.
 // The pouch card is the same product record with its pouch image, price and a
-// "#pouch" link; allProducts (one entry per product) still feeds schema + analytics.
+// "?packaging=pouch" link; allProducts (one entry per product) still feeds schema + analytics.
 const allCards = allProducts.flatMap((p) => {
   const product = PickleData.find((x) => x.type === p.type);
   if (!hasPouch(product)) return [p];
@@ -330,7 +330,7 @@ export default function ShopPage() {
                   const spiceDots = SPICE_DOTS[p.spiceLevel] || 2;
                   const spiceColor= SPICE_COLORS[p.spiceLevel] || 'text-yellow-600';
                   const isPouch   = p.packaging === 'pouch';
-                  const href      = `/pickles/${TYPE_TO_SLUG[p.type]}${isPouch ? '#pouch' : ''}`;
+                  const href      = `/pickles/${TYPE_TO_SLUG[p.type]}${isPouch ? '?packaging=pouch' : ''}`;
 
                   return (
                     <div key={isPouch ? `${p.type}-pouch` : p.type}

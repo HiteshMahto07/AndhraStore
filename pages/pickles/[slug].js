@@ -166,11 +166,14 @@ export async function getStaticProps({ params }) {
   return { props: { type, pickle } };
 }
 
-export default function PickleDetail({ type, pickle }) {
+// initialPackaging is 'pouch' only when rendered by pages/pickles/[slug]/pouch.js,
+// which next.config.mjs serves for /pickles/<slug>?packaging=pouch. That way the
+// pouch link in the product feed gets HTML (price, schema) for the pouch itself.
+export default function PickleDetail({ type, pickle, initialPackaging = 'glass' }) {
   const [weight, setWeight] = useState('250');
-  const [packaging, setPackaging] = useState('glass');
+  const [packaging, setPackaging] = useState(initialPackaging);
   const [qty,    setQty]    = useState(1);
-  const [price,  setPrice]  = useState(pickle.amount);
+  const [price,  setPrice]  = useState(packagingPrice(pickle, initialPackaging));
   const [activeImg, setActiveImg] = useState(0);
   const [showAR, setShowAR] = useState(false);
 
@@ -184,13 +187,14 @@ export default function PickleDetail({ type, pickle }) {
     setActiveImg(0);
   };
 
-  // Each pickle opens on glass, or on the pouch when a listing's pouch card linked
-  // here with "#pouch". Keyed on the product so one pickle's choice doesn't carry
-  // over to the next during client-side navigation between pickle pages.
+  // Each pickle opens on glass, or on the pouch when linked with ?packaging=pouch
+  // (or the older "#pouch"). Keyed on the product so one pickle's choice doesn't
+  // carry over to the next during client-side navigation between pickle pages.
   useEffect(() => {
-    setPackaging(offersPouch && window.location.hash === '#pouch' ? 'pouch' : 'glass');
+    const wantsPouch = initialPackaging === 'pouch' || window.location.hash === '#pouch';
+    setPackaging(offersPouch && wantsPouch ? 'pouch' : 'glass');
     setActiveImg(0);
-  }, [type, offersPouch]);
+  }, [type, offersPouch, initialPackaging]);
 
   useEffect(() => {
     const map = { '250': packPrice, '500': packPrice * 2, '1': packPrice * 4 };
@@ -243,7 +247,11 @@ export default function PickleDetail({ type, pickle }) {
   const sku             = PRODUCT_SKUS[type] || `AS-${type.toUpperCase()}`;
   const slug            = TYPE_TO_SLUG[type];
   const pageUrl         = `${SITE_URL}/pickles/${slug}`;
-  const pageTitle       = `${seoName} — ${localName} | ₹${pickle.amount} | Andhra Store`;
+  // Price and image for the packaging this page was served for (glass, or pouch
+  // via ?packaging=pouch). Feeds compare these against the item they link here.
+  const entryPrice      = packagingPrice(pickle, initialPackaging);
+  const entryImage      = packagingImages(pickle, initialPackaging)[0];
+  const pageTitle       = `${seoName} — ${localName} | ₹${entryPrice} | Andhra Store`;
   const pageDesc        = pickle.metaDesc || PRODUCT_SEO_DESCS[type] || pickle.desc?.slice(0, 155);
 
   const productSchema = buildProductSchema({
@@ -262,6 +270,7 @@ export default function PickleDetail({ type, pickle }) {
     ],
     sku,
     reviews: PRODUCT_REVIEWS[type] || [],
+    packaging: initialPackaging,
   });
   const speakableSchema = buildSpeakableSchema(seoName, pageUrl);
 
@@ -315,18 +324,18 @@ export default function PickleDetail({ type, pickle }) {
         <meta property="og:title"       content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
         <meta property="og:url"         content={pageUrl} />
-        <meta property="og:image"       content={`${SITE_URL}${pickle.image[0]?.name}`} />
-        <meta property="og:image:alt"   content={pickle.image[0]?.alt || seoName} />
+        <meta property="og:image"       content={`${SITE_URL}${entryImage?.name}`} />
+        <meta property="og:image:alt"   content={entryImage?.alt || seoName} />
         {/* Meta catalog microdata — retailer_item_id must equal the feed id (lib/catalog.js) */}
-        <meta property="product:retailer_item_id" content={catalogId(type)} />
+        <meta property="product:retailer_item_id" content={catalogId(type, initialPackaging)} />
         <meta property="product:brand"            content="Andhra Store" />
         <meta property="product:availability"     content="in stock" />
         <meta property="product:condition"        content="new" />
-        <meta property="product:price:amount"   content={String(pickle.amount)} />
+        <meta property="product:price:amount"   content={String(entryPrice)} />
         <meta property="product:price:currency" content="INR" />
         <meta name="twitter:title"       content={pageTitle} />
         <meta name="twitter:description" content={pageDesc} />
-        <meta name="twitter:image"       content={`${SITE_URL}${pickle.image[0]?.name}`} />
+        <meta name="twitter:image"       content={`${SITE_URL}${entryImage?.name}`} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema)    }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema)        }} />
