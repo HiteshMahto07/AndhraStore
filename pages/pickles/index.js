@@ -9,7 +9,6 @@ import {
   SITE_URL,
   PRODUCT_SEO_NAMES,
   PRODUCT_SHORT_DESCS,
-  PRODUCT_RATINGS,
   PRODUCT_SPICE_LEVELS,
   TYPE_TO_SLUG,
 } from '@/lib/seo';
@@ -32,7 +31,7 @@ const allProducts = PickleData.map(p => ({
 
 // Grid cards: each glass card, followed by a pouch card when the pickle has one.
 // The pouch card is the same product record with its pouch image, price and a
-// "#pouch" link; allProducts (one entry per product) still feeds schema + analytics.
+// "?packaging=pouch" link; allProducts (one entry per product) still feeds schema + analytics.
 const allCards = allProducts.flatMap((p) => {
   const product = PickleData.find((x) => x.type === p.type);
   if (!hasPouch(product)) return [p];
@@ -81,7 +80,7 @@ const pageTitle = "Andhra Pickles Online — Shop 16 Authentic Pickles | Andhra 
 // Lowest and highest 250g prices across glass + pouch cards — derived, never hard-coded.
 const minPrice  = Math.min(...allCards.map((p) => p.price));
 const maxPrice  = Math.max(...allCards.map((p) => p.price));
-const pageDesc  = `Shop 16 authentic Andhra pickles online — Mango Avakaya, Gongura, Tamarind, Karela, Chicken & more. Handcrafted with no preservatives. 250g from ₹${minPrice}. Ships pan-India.`;
+const pageDesc  = `Shop 16 authentic Andhra pickles online — Mango Avakaya, Gongura, Tamarind, Karela, Chicken & more. Handcrafted with no artificial preservatives. 250g from ₹${minPrice}. Ships pan-India.`;
 
 const shopSchema = {
   "@context": "https://schema.org",
@@ -105,7 +104,7 @@ const itemListSchema = {
   "@context":    "https://schema.org",
   "@type":       "ItemList",
   name:          "Andhra Store — Full Pickle Collection",
-  description:   "All 16 authentic handcrafted Andhra pickles. Vegetarian and non-vegetarian varieties. No preservatives.",
+  description:   "All 16 authentic handcrafted Andhra pickles. Vegetarian and non-vegetarian varieties. No artificial preservatives.",
   url:           `${SITE_URL}/pickles`,
   numberOfItems: allProducts.length,
   itemListElement: allProducts.map((p, i) => ({
@@ -123,13 +122,6 @@ const itemListSchema = {
         priceCurrency:  "INR",
         price:          p.price,
         availability:   "https://schema.org/InStock",
-      },
-      aggregateRating: {
-        "@type":       "AggregateRating",
-        ratingValue:   String(PRODUCT_RATINGS[p.type]?.rating || 4.5),
-        bestRating:    "5",
-        worstRating:   "1",
-        reviewCount:   String(PRODUCT_RATINGS[p.type]?.count || 100),
       },
     },
   })),
@@ -273,7 +265,7 @@ export default function ShopPage() {
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <h1 className="text-3xl sm:text-4xl font-heading text-gray-900">Andhra Pickles Online</h1>
-              <p className="text-sm text-gray-500 mt-1.5 max-w-xl">14 authentic varieties — Mango Avakaya, Gongura, Chicken, Prawns, and more. No preservatives. Ships pan-India.</p>
+              <p className="text-sm text-gray-500 mt-1.5 max-w-xl">14 authentic varieties — Mango Avakaya, Gongura, Chicken, Prawns, and more. No artificial preservatives. Ships pan-India.</p>
             </div>
             <div className="flex items-center gap-3">
               <button id="mobile-filter-toggle" onClick={() => setShowMobileFilter(true)}
@@ -324,13 +316,12 @@ export default function ShopPage() {
 
               <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-5">
                 {filtered.map((p, idx) => {
-                  const rating    = PRODUCT_RATINGS[p.type]?.rating || 4.5;
                   const origPrice = Math.round(p.price * 1.2);
                   const discount  = Math.round(((origPrice - p.price) / origPrice) * 100);
                   const spiceDots = SPICE_DOTS[p.spiceLevel] || 2;
                   const spiceColor= SPICE_COLORS[p.spiceLevel] || 'text-yellow-600';
                   const isPouch   = p.packaging === 'pouch';
-                  const href      = `/pickles/${TYPE_TO_SLUG[p.type]}${isPouch ? '#pouch' : ''}`;
+                  const href      = `/pickles/${TYPE_TO_SLUG[p.type]}${isPouch ? '?packaging=pouch' : ''}`;
 
                   return (
                     <div key={isPouch ? `${p.type}-pouch` : p.type}
@@ -364,12 +355,6 @@ export default function ShopPage() {
                       <div className="p-4">
                         {/* Rating + spice row */}
                         <div className="flex items-center justify-between mb-2">
-                          <div className="flex items-center gap-1" aria-label={`Rating: ${rating} stars`}>
-                            <svg className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                            </svg>
-                            <span className="text-xs font-semibold text-gray-700">{rating}</span>
-                          </div>
                           {/* Spice dots */}
                           <div className={`flex items-center gap-0.5 ${spiceColor}`} aria-label={`Spice level: ${PRODUCT_SPICE_LEVELS[p.type]?.label}`}>
                             {[1,2,3,4].map(d => (

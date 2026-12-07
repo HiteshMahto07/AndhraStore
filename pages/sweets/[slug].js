@@ -9,7 +9,6 @@ import SweetsData from '@/data/sweets.json';
 import { SITE_URL } from '@/lib/seo';
 import { useCart } from '@/context/CartContext';
 import { buildProductSchema, buildBreadcrumbSchema, buildFaqSchema, buildSpeakableSchema } from '@/lib/schema';
-import { PRODUCT_REVIEWS } from '@/lib/reviews';
 import { pushViewItem } from '@/lib/analytics';
 
 const SLUG_MAP = Object.fromEntries(SweetsData.map(p => [p.slug, p]));
@@ -23,15 +22,21 @@ export async function getStaticProps({ params }) {
   return { props: { item } };
 }
 
+// Sweets whose traditional recipe uses sugar (from their own descriptions in data/sweets.json).
+// Everything else is sweetened with jaggery and may say "no refined sugar".
+const SUGAR_SWEETS = new Set(['MadtaKaja', 'GulabPuvu', 'BoondiLaddu', 'MysorePak', 'RavaLaddu']);
+
 const TRUST_BADGES = [
-  { icon: '🚚', label: 'Free Delivery',      sub: 'Pan-India' },
+  { icon: '🚚', label: 'Free Delivery',      sub: 'On orders of ₹999+' },
   { icon: '🍯', label: 'Pure Ingredients',   sub: 'No Refined Sugar*' },
   { icon: '🏺', label: 'Handcrafted',         sub: 'Small Batch' },
-  { icon: '↩️', label: '7-Day Returns',       sub: 'Easy Policy' },
+  { icon: '🛡️', label: 'Damage Refund',       sub: 'Report within 24 hrs' },
   { icon: '💵', label: 'COD Available',       sub: '+₹99 charge' },
 ];
 
 export default function SweetDetail({ item }) {
+  const usesSugar = SUGAR_SWEETS.has(item?.type);
+  const badges = TRUST_BADGES.map((b) => (b.label === 'Pure Ingredients' && usesSugar ? { ...b, sub: 'Traditional recipe' } : b));
   const { addToCart }   = useCart();
   const [qty, setQty]   = useState(1);
   const [added, setAdded] = useState(false);
@@ -59,9 +64,7 @@ export default function SweetDetail({ item }) {
     additionalType: 'https://schema.org/FoodProduct',
     name:           item.name,
     description:    item.desc,
-    rating:         { rating: 4.5, count: 61 },
     sku:            item.sku,
-    reviews:        PRODUCT_REVIEWS[item.type] || [],
   });
   const speakableSchema = buildSpeakableSchema(item.name, pageUrl);
 
@@ -75,9 +78,11 @@ export default function SweetDetail({ item }) {
     { q: `How long does ${item.name} last?`,
       a: item.storage || "Store in airtight container at room temperature. Check product label for exact shelf life." },
     { q: `Does ${item.name} use refined sugar?`,
-      a: "Most of our Andhra sweets use unrefined jaggery (bellam) as the primary sweetener rather than refined white sugar — preserving the molasses, minerals, and complex flavor of traditional recipes." },
+      a: SUGAR_SWEETS.has(item.type)
+        ? `Yes. ${item.name} is made with sugar, as the traditional recipe uses.`
+        : `No. ${item.name} is sweetened with unrefined jaggery (bellam), not refined white sugar.` },
     { q: `How is ${item.name} shipped without damage?`,
-      a: "We pack all sweets with bubble wrap and rigid outer packaging to prevent breakage during transit. Pan-India delivery in 2–4 business days." },
+      a: "We pack all sweets with bubble wrap and rigid outer packaging to prevent breakage during transit. Orders are dispatched in 1–2 days and delivered across India in 3–7 days." },
   ]);
 
   const handleAddToCart = () => {
@@ -193,24 +198,12 @@ export default function SweetDetail({ item }) {
                 )}
               </div>
 
-              {/* Title + rating */}
+              {/* Title */}
               <div>
                 <h1 id="product-title" className="text-2xl sm:text-3xl font-heading text-gray-900 mb-1">{item.name}</h1>
                 {item.localName && item.localName !== item.displayName && (
                   <p className="text-xs text-gray-400 italic mb-3">{item.localName}</p>
                 )}
-                <div className="flex items-center gap-2">
-                  <div className="flex">
-                    {[1,2,3,4,5].map(s => (
-                      <svg key={s} className={`w-4 h-4 ${s <= 4 ? 'text-yellow-400' : s === 5 ? 'text-yellow-300' : 'text-gray-200'}`} fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                      </svg>
-                    ))}
-                  </div>
-                  <span className="text-sm font-semibold text-gray-700">4.5</span>
-                  <span className="text-xs text-gray-400">61 reviews</span>
-                  <span className="text-[10px] text-green-600 font-medium ml-1">● Verified</span>
-                </div>
               </div>
 
               {/* Price block */}
@@ -220,7 +213,7 @@ export default function SweetDetail({ item }) {
                   <span className="text-sm text-gray-400 line-through">₹{Math.round(origPrice * qty)}</span>
                   <span className="text-xs font-bold text-green-600 bg-green-100 px-2 py-0.5 rounded-md">{discount}% OFF</span>
                 </div>
-                <p className="text-[11px] text-gray-500">Inclusive of all taxes · Free delivery</p>
+                <p className="text-[11px] text-gray-500">Inclusive of all taxes · Free delivery above ₹999</p>
               </div>
 
               {/* Short desc */}
@@ -248,7 +241,7 @@ export default function SweetDetail({ item }) {
 
               {/* Trust badges */}
               <div className="grid grid-cols-2 gap-2.5 pt-1">
-                {TRUST_BADGES.map(b => (
+                {badges.map(b => (
                   <div key={b.label} className="flex items-center gap-2.5 bg-gray-50 rounded-xl px-3 py-2.5 border border-gray-100">
                     <span className="text-base flex-shrink-0">{b.icon}</span>
                     <div>
@@ -270,7 +263,7 @@ export default function SweetDetail({ item }) {
                 )}
                 <div className="flex gap-2 items-start">
                   <span className="font-medium text-gray-600 w-24 flex-shrink-0">Sweetener:</span>
-                  <span>Jaggery (unrefined) — no refined sugar*</span>
+                  <span>{usesSugar ? 'Sugar, as the traditional recipe uses' : 'Jaggery (unrefined), no refined sugar'}</span>
                 </div>
               </div>
             </div>

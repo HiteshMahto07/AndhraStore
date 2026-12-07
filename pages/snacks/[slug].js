@@ -9,7 +9,6 @@ import SnacksData from '@/data/snacks.json';
 import { SITE_URL } from '@/lib/seo';
 import { useCart } from '@/context/CartContext';
 import { buildProductSchema, buildBreadcrumbSchema, buildFaqSchema, buildSpeakableSchema } from '@/lib/schema';
-import { PRODUCT_REVIEWS } from '@/lib/reviews';
 import { pushViewItem } from '@/lib/analytics';
 
 const SLUG_MAP = Object.fromEntries(SnacksData.map(p => [p.slug, p]));
@@ -24,10 +23,10 @@ export async function getStaticProps({ params }) {
 }
 
 const TRUST_BADGES = [
-  { icon: '🚚', label: 'Free Delivery',      sub: 'Pan-India' },
-  { icon: '✅', label: 'No Preservatives',   sub: 'Verified Ingredients' },
+  { icon: '🚚', label: 'Free Delivery',      sub: 'On orders of ₹999+' },
+  { icon: '✅', label: 'No Artificial Preservatives',   sub: 'Verified Ingredients' },
   { icon: '🏺', label: 'Handcrafted',         sub: 'Small Batch' },
-  { icon: '↩️', label: '7-Day Returns',       sub: 'Easy Policy' },
+  { icon: '🛡️', label: 'Damage Refund',       sub: 'Report within 24 hrs' },
   { icon: '💵', label: 'COD Available',       sub: '+₹99 charge' },
 ];
 
@@ -59,9 +58,7 @@ export default function SnackDetail({ item }) {
     additionalType: 'https://schema.org/FoodProduct',
     name:           item.name,
     description:    item.desc,
-    rating:         { rating: 4.4, count: 52 },
     sku:            item.sku,
-    reviews:        PRODUCT_REVIEWS[item.type] || [],
   });
   const speakableSchema = buildSpeakableSchema(item.name, pageUrl);
 
@@ -77,7 +74,7 @@ export default function SnackDetail({ item }) {
     { q: `Is ${item.name} made with artificial preservatives?`,
       a: `No. ${item.name} is made with traditional methods and natural ingredients only. No artificial preservatives, colors, or flavor enhancers are used.` },
     { q: `How is ${item.name} shipped?`,
-      a: "We ship pan-India via courier. Delivery takes 2–4 business days. Products are carefully packed to maintain freshness and prevent breakage during transit." },
+      a: "We ship pan-India via courier. Orders are dispatched in 1–2 days and delivered in 3–7 days. Products are carefully packed to maintain freshness and prevent breakage during transit." },
   ]);
 
   const handleAddToCart = () => {
@@ -189,24 +186,12 @@ export default function SnackDetail({ item }) {
                 )}
               </div>
 
-              {/* Title + rating */}
+              {/* Title */}
               <div>
                 <h1 id="product-title" className="text-2xl sm:text-3xl font-heading text-gray-900 mb-1">{item.name}</h1>
                 {item.localName && item.localName !== item.displayName && (
                   <p className="text-xs text-gray-400 italic mb-3">{item.localName}</p>
                 )}
-                <div className="flex items-center gap-2">
-                  <div className="flex">
-                    {[1,2,3,4,5].map(s => (
-                      <svg key={s} className={`w-4 h-4 ${s <= 4 ? 'text-yellow-400' : 'text-gray-200'}`} fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                      </svg>
-                    ))}
-                  </div>
-                  <span className="text-sm font-semibold text-gray-700">4.4</span>
-                  <span className="text-xs text-gray-400">52 reviews</span>
-                  <span className="text-[10px] text-green-600 font-medium ml-1">● Verified</span>
-                </div>
               </div>
 
               {/* Price block */}
@@ -216,7 +201,7 @@ export default function SnackDetail({ item }) {
                   <span className="text-sm text-gray-400 line-through">₹{Math.round(origPrice * qty)}</span>
                   <span className="text-xs font-bold text-green-600 bg-green-100 px-2 py-0.5 rounded-md">{discount}% OFF</span>
                 </div>
-                <p className="text-[11px] text-gray-500">Inclusive of all taxes · Free delivery</p>
+                <p className="text-[11px] text-gray-500">Inclusive of all taxes · Free delivery above ₹999</p>
               </div>
 
               {/* Short desc */}

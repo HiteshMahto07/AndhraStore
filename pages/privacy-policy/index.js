@@ -14,6 +14,7 @@ const sections = [
     content: [
       'Personal information such as your name, email address, phone number, and shipping address when you place an order.',
       'Payment information processed securely through our third-party payment providers.',
+      'When you write a review: your name, city, rating and review text, which we show on the website after we approve it. If you add your phone number, we use it only to match the review to an order, and we never show it.',
       'Browsing data such as pages visited, time spent, and device information for analytics purposes.',
       'Cookies and similar technologies to enhance your browsing experience.',
     ],

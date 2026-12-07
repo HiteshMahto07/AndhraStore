@@ -5,7 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Head from 'next/head';
 import PickleData from '@/data/pickles.json';
-import { SITE_URL, PRODUCT_SEO_NAMES, PRODUCT_SHORT_DESCS, PRODUCT_RATINGS, PRODUCT_SPICE_LEVELS, TYPE_TO_SLUG } from '@/lib/seo';
+import { SITE_URL, PRODUCT_SEO_NAMES, PRODUCT_SHORT_DESCS, PRODUCT_SPICE_LEVELS, TYPE_TO_SLUG } from '@/lib/seo';
 import { pushViewItemList, pushSelectItem } from '@/lib/analytics';
 import { hasPouch, packagingPrice, packagingImages } from '@/lib/packaging';
 
@@ -27,7 +27,7 @@ const vegProducts = PickleData
 
 // Grid cards: each glass card, followed by a pouch card when the pickle has one.
 // The pouch card is the same product record with its pouch image, price and a
-// "#pouch" link; vegProducts (one entry per product) still feeds schema + analytics.
+// "?packaging=pouch" link; vegProducts (one entry per product) still feeds schema + analytics.
 const vegCards = vegProducts.flatMap((p) => {
   const product = PickleData.find((x) => x.type === p.type);
   if (!hasPouch(product)) return [p];
@@ -53,7 +53,7 @@ const SPICE_COLORS = { 'extra-hot': 'text-red-600', 'hot': 'text-orange-500', 'm
 
 const pageTitle = "Veg Andhra Pickles Online — Mango Avakaya, Gongura & 10 More | Andhra Store";
 const minPrice  = Math.min(...vegCards.map((p) => p.price));
-const pageDesc  = `Shop 12 authentic Andhra vegetarian pickles — Mango Avakaya, Gongura, Tamarind, Karela & more. Handcrafted with no preservatives. 250g from ₹${minPrice}. Ships pan-India.`;
+const pageDesc  = `Shop 12 authentic Andhra vegetarian pickles — Mango Avakaya, Gongura, Tamarind, Karela & more. Handcrafted with no artificial preservatives. 250g from ₹${minPrice}. Ships pan-India.`;
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -78,7 +78,7 @@ const itemListSchema = {
   "@context":    "https://schema.org",
   "@type":       "ItemList",
   name:          "Andhra Store — Vegetarian Pickle Collection",
-  description:   "All 12 authentic handcrafted Andhra vegetarian pickles. No preservatives, cold-pressed oils, traditional recipes.",
+  description:   "All 12 authentic handcrafted Andhra vegetarian pickles. No artificial preservatives, cold-pressed oils, traditional recipes.",
   url:           `${SITE_URL}/pickles/veg`,
   numberOfItems: vegProducts.length,
   itemListElement: vegProducts.map((p, i) => ({
@@ -96,13 +96,6 @@ const itemListSchema = {
         priceCurrency:  "INR",
         price:          p.price,
         availability:   "https://schema.org/InStock",
-      },
-      aggregateRating: {
-        "@type":       "AggregateRating",
-        ratingValue:   String(PRODUCT_RATINGS[p.type]?.rating || 4.5),
-        bestRating:    "5",
-        worstRating:   "1",
-        reviewCount:   String(PRODUCT_RATINGS[p.type]?.count || 100),
       },
     },
   })),
@@ -169,7 +162,7 @@ export default function VegPicklesPage() {
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <h1 className="text-3xl sm:text-4xl font-heading text-gray-900">Veg Andhra Pickles</h1>
-              <p className="text-sm text-gray-500 mt-1.5 max-w-lg">12 authentic vegetarian varieties — Avakaya, Gongura, Tamarind, Karela & more. All handcrafted with no preservatives.</p>
+              <p className="text-sm text-gray-500 mt-1.5 max-w-lg">12 authentic vegetarian varieties — Avakaya, Gongura, Tamarind, Karela & more. All handcrafted with no artificial preservatives.</p>
             </div>
             <div className="relative">
               <label htmlFor="sort-veg" className="sr-only">Sort products</label>
@@ -197,13 +190,12 @@ export default function VegPicklesPage() {
           <p className="text-sm text-gray-500 mb-5">Showing <span className="font-semibold text-gray-700">{new Set(sorted.map(p => p.type)).size}</span> vegetarian pickles</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
             {sorted.map((p, idx) => {
-              const rating    = PRODUCT_RATINGS[p.type]?.rating || 4.5;
               const origPrice = Math.round(p.price * 1.2);
               const discount  = Math.round(((origPrice - p.price) / origPrice) * 100);
               const spiceDots = SPICE_DOTS[p.spiceLevel] || 2;
               const spiceColor= SPICE_COLORS[p.spiceLevel] || 'text-yellow-600';
               const isPouch   = p.packaging === 'pouch';
-              const href      = `/pickles/${TYPE_TO_SLUG[p.type]}${isPouch ? '#pouch' : ''}`;
+              const href      = `/pickles/${TYPE_TO_SLUG[p.type]}${isPouch ? '?packaging=pouch' : ''}`;
               return (
                 <div key={isPouch ? `${p.type}-pouch` : p.type}
                   className="bg-white rounded-2xl border border-gray-100 overflow-hidden group hover:shadow-xl hover:border-gray-200 hover:-translate-y-1 transition-all duration-300"
@@ -231,12 +223,6 @@ export default function VegPicklesPage() {
                   </Link>
                   <div className="p-4">
                     <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-1" aria-label={`Rating: ${rating} stars`}>
-                        <svg className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                        </svg>
-                        <span className="text-xs font-semibold text-gray-700">{rating}</span>
-                      </div>
                       <div className={`flex items-center gap-0.5 ${spiceColor}`} aria-label={`Spice: ${PRODUCT_SPICE_LEVELS[p.type]?.label}`}>
                         {[1,2,3,4].map(d => (
                           <span key={d} className={`w-1.5 h-1.5 rounded-full ${d <= spiceDots ? 'bg-current' : 'bg-current opacity-20'}`} />

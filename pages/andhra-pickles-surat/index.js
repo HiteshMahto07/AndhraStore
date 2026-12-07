@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Surat — Order Online | Andhra Store';
-const pageDesc  = 'Get authentic Andhra pickles delivered to Surat in 1 day. Our store is in Nani Daman — just 80 km away. Mango Avakaya, Gongura, Chicken Pickle and more. No preservatives. Free shipping.';
+const pageDesc  = 'Order authentic Andhra pickles with delivery to Surat. Our store is in Nani Daman, 80 km away. Mango Avakaya, Gongura, Chicken Pickle and more. No artificial preservatives. Free shipping above ₹999.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-surat`;
 
 const featuredProducts = [
@@ -21,9 +21,9 @@ const featuredProducts = [
 const cityAreas = ['Adajan', 'Athwa', 'Katargam', 'Varachha', 'Piplod', 'Vesu', 'Althan', 'Pal', 'Udhna', 'Sarthana', 'Rander', 'Bardoli', 'Navsari'];
 
 const faqs = [
-  { q: 'How long does delivery from Daman to Surat take?', a: 'Our store is in Nani Daman, roughly 80 km from Surat. Most orders reach Surat the next business day. We dispatch within 24 hours of order confirmation.' },
+  { q: 'How long does delivery from Daman to Surat take?', a: 'Our store is in Nani Daman, roughly 80 km from Surat. We dispatch orders within 1–2 days of confirmation, and delivery takes 3–7 days.' },
   { q: 'Do you deliver to all areas in Surat?', a: 'Yes — we deliver across Surat including Adajan, Varachha, Katargam, Vesu, Piplod, Pal and Udhna. Bardoli and Navsari are also covered.' },
-  { q: 'What is the delivery charge for Surat?', a: 'Free delivery on all orders. No minimum order, no extra charge for Surat.' },
+  { q: 'What is the delivery charge for Surat?', a: 'Shipping is free on orders of ₹999 and above. Smaller orders pay ₹60 (₹500 to ₹998) or ₹100 (under ₹500).' },
   { q: 'Is there a less spicy option for Surat customers?', a: 'Our Lemon Pickle and Mango Avakaya are on the medium side. For full Andhra spice, Gongura or Red Chilli Pickle are the ones.' },
   { q: 'Can I place a bulk order for an event in Surat?', a: 'Yes. For weddings or corporate gifting, WhatsApp us at 8758302568. We can pack and dispatch in quantity with 24 to 48 hours notice.' },
 ];
@@ -38,7 +38,7 @@ const localBusinessSchema = {
   email: "Andhrastore.india@gmail.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Maharaja Complex, Jetty Road, Near Night Street, Opposite Police Station",
+    streetAddress: "Vikas Enclave, Shop No-06",
     addressLocality: "Nani Daman",
     addressRegion: "Dadra and Nagar Haveli and Daman and Diu",
     postalCode: "396210",
@@ -51,7 +51,6 @@ const localBusinessSchema = {
   ],
   openingHours: "Mo-Su 10:00-22:00",
   priceRange: "₹₹",
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", bestRating: "5", worstRating: "1", reviewCount: "500" },
 };
 
 const breadcrumbSchema = {
@@ -90,11 +89,6 @@ const whatsappIcon = (
   </svg>
 );
 
-const STARS = [1,2,3,4,5].map(s => (
-  <svg key={s} className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-  </svg>
-));
 
 export async function getStaticProps() { return { props: {} }; }
 
@@ -125,10 +119,10 @@ export default function SuratPage() {
         <div className="container-main py-12 md:py-20">
           <p className="text-[11px] font-bold text-olive-200 uppercase tracking-[0.2em] mb-2">Delivery to Surat</p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mb-4 max-w-2xl leading-tight">
-            Andhra Pickles Delivered<br />to Surat in 1 Day
+            Andhra Pickles Delivered<br />to Surat
           </h1>
           <p className="text-olive-200 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
-            We are in Nani Daman — 80 km from Surat. That is the closest any authentic Andhra pickle brand gets. Orders placed before afternoon usually reach Surat the next business day.
+            Our store is in Nani Daman, 80 km from Surat. We dispatch within 1–2 days, and orders arrive in 3–7 days.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">Shop All Pickles</Link>
@@ -140,9 +134,9 @@ export default function SuratPage() {
       <div className="bg-olive-700 py-3">
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
-          <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
-          <div><p className="font-semibold">1 Business Day</p><p className="text-white/60">Surat — 80 km away</p></div>
-          <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On all orders</p></div>
+          <div><p className="font-semibold">No Artificial Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
+          <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Surat — 80 km away</p></div>
+          <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
       </div>
 
@@ -162,9 +156,9 @@ export default function SuratPage() {
           <SectionHeading label="Delivery" title='Surat Delivery Info' id="delivery-heading" />
           <div className="grid sm:grid-cols-3 gap-4 mb-8">
             {[
-              { title: 'Delivery Time',   value: '1 Business Day', sub: 'Daman to Surat — 80 km' },
-              { title: 'Shipping Charge', value: 'Free', sub: 'On all orders to Surat' },
-              { title: 'Dispatch',        value: 'Within 24 Hours', sub: 'Of order confirmation' },
+              { title: 'Delivery Time',   value: '3–7 Days', sub: 'Daman to Surat — 80 km' },
+              { title: 'Shipping Charge', value: 'Free above ₹999', sub: '₹60–₹100 on smaller orders' },
+              { title: 'Dispatch',        value: '1–2 Days', sub: 'After order confirmation' },
             ].map((d) => (
               <div key={d.title} className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 text-center">
                 <p className="text-[11px] font-bold text-olive-600 uppercase tracking-wider mb-1">{d.title}</p>
@@ -190,7 +184,7 @@ export default function SuratPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { title: '80 km Away', desc: 'No other Andhra pickle brand ships from closer to Surat. Shorter distance means fresher product when it reaches you.' },
-              { title: 'No Preservatives', desc: 'Cold-pressed oil, stone-ground spices, rock salt. No sodium benzoate, no artificial colour. The way it was always made.' },
+              { title: 'No Artificial Preservatives', desc: 'Cold-pressed oil, stone-ground spices, rock salt. No sodium benzoate, no artificial colour. The way it was always made.' },
               { title: 'Gongura You Cannot Find Locally', desc: 'Gongura sorrel leaf pickle is almost impossible to find in Gujarat. If you have had it before and missed it, this is where to order.' },
               { title: 'Small Batch Made', desc: 'We make in small batches every week. Not factory-produced. Each jar is packed and dispatched fresh.' },
             ].map((w) => (
@@ -198,26 +192,6 @@ export default function SuratPage() {
                 <div className="w-8 h-1 bg-brand-500 rounded-full mb-3" />
                 <h3 className="text-sm font-bold text-gray-900 mb-2">{w.title}</h3>
                 <p className="text-xs text-gray-500 leading-relaxed">{w.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-pad bg-cream" aria-labelledby="reviews-heading">
-        <div className="container-main">
-          <SectionHeading label="Customer Reviews" title='What Surat Customers Say' id="reviews-heading" />
-          <div className="grid sm:grid-cols-3 gap-4">
-            {[
-              { name: 'Priya R.', loc: 'Adajan, Surat', text: 'Ordered mango and garlic pickle. Reached Surat the next day, which I was not expecting. The garlic pickle is very strong exactly how I like it. Have already reordered.' },
-              { name: 'Vijay N.', loc: 'Varachha, Surat', text: 'We are from Andhra, living in Surat for 8 years. Finally found something that actually tastes like home. The gongura pachadi brought back a lot of memories. Good packaging too.' },
-              { name: 'Hemangi P.', loc: 'Vesu, Surat', text: 'Tried the mango pickle on a friend recommendation. Honestly better than what I have bought from local shops here. The sourness is right and it is not overpowered by salt.' },
-            ].map((t) => (
-              <div key={t.name} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
-                <div className="flex gap-0.5 mb-3">{STARS}</div>
-                <p className="text-sm text-gray-600 leading-relaxed mb-3">&ldquo;{t.text}&rdquo;</p>
-                <p className="text-sm font-semibold text-gray-800">{t.name}</p>
-                <p className="text-[11px] text-gray-400">{t.loc}</p>
               </div>
             ))}
           </div>

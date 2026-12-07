@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { TYPE_TO_SLUG } from '@/lib/seo';
 import { useCart } from '@/context/CartContext';
 import { pushSelectItem } from '@/lib/analytics';
@@ -12,7 +12,7 @@ const sizes = [
   { value: '1', label: '1kg', multiplier: 4 },
 ];
 
-export default function ProductCard({ name, image, imageAlt, price, type, badge, rating, showCart = false, listName = 'Pickles' }) {
+export default function ProductCard({ name, image, imageAlt, price, type, badge, showCart = false, listName = 'Pickles' }) {
   const { addToCart } = useCart();
   const [weight, setWeight] = useState('250');
   const [added, setAdded] = useState(false);
@@ -35,11 +35,6 @@ export default function ProductCard({ name, image, imageAlt, price, type, badge,
         <Image src={image} alt={imageAlt || `${name} - authentic Andhra pickle`} fill sizes="(max-width: 639px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
       </Link>
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        {rating && (
-          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] text-gray-500" aria-label={`${rating.rating} out of 5 from ${rating.count} reviews`}>
-            <Star className="h-3 w-3 fill-current text-amber-500" aria-hidden="true" /><span className="font-semibold text-gray-700">{rating.rating}</span><span>({rating.count})</span>
-          </div>
-        )}
         <Link href={href} onClick={handleSelect} className="block"><h3 className="line-clamp-2 h-10 text-sm font-semibold leading-5 text-gray-900 transition-colors hover:text-brand-600 sm:text-base">{name}</h3></Link>
         <p className="mt-1 text-base font-bold text-gray-900 sm:text-lg"><span aria-hidden="true">&#8377;</span>{unitPrice}</p>
         {showCart && (

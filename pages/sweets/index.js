@@ -206,7 +206,7 @@ export default function SweetsPage() {
               Andhra Pradesh has one of India&apos;s richest sweet-making traditions — from the GI-tagged <Link href="/sweets/pootharekulu" className="text-brand-600 hover:underline">Pootharekulu of Atreyapuram</Link> and <Link href="/sweets/madta-kaja" className="text-brand-600 hover:underline">Kakinada Kaja</Link>, to festival essentials like <Link href="/sweets/ariselu" className="text-brand-600 hover:underline">Ariselu</Link> and <Link href="/sweets/sunundalu" className="text-brand-600 hover:underline">Sunundalu</Link>.
             </p>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Our sweets are made with unrefined jaggery, pure cow ghee, and traditional methods — no refined sugar, no glucose syrup, no artificial colors. The same ingredients and methods used for centuries in East Godavari home kitchens.
+              Most of our sweets are sweetened with unrefined jaggery and made the traditional way, with no artificial colours. A few, like Mysore Pak and Boondi Laddu, use sugar because the traditional recipe does.
             </p>
           </div>
         </div>

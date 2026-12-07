@@ -41,7 +41,7 @@ const sortOptions = [
 const ratings = { Chicken: 4.8, Mango: 4.9, Meat: 4.7, Garlic: 4.6, Ginger: 4.5, RedChilli: 4.4, Prawns: 4.7, Fish: 4.3, Gongura: 4.5, Tomato: 4.4, Lemon: 4.3, Amla: 4.2, Curry: 4.3, GreenChilli: 4.4 };
 
 const pageTitle = "Andhra Pickles Online — Shop 14 Authentic Pickles | Andhra Store";
-const pageDesc = "Shop 14 authentic Andhra pickles online — Mango Avakaya, Gongura, Chicken, Prawns & more. Handcrafted in East Godavari with no preservatives. Ships pan-India.";
+const pageDesc = "Shop 14 authentic Andhra pickles online — Mango Avakaya, Gongura, Chicken, Prawns & more. Made in Daman from East Godavari recipes, with no artificial preservatives. Ships pan-India.";
 
 const shopSchema = {
   "@context": "https://schema.org",
@@ -221,7 +221,7 @@ export default function ShopPage() {
                           )}
                           <Image
                             src={p.image}
-                            alt={`Andhra ${p.name} — handmade in East Godavari, ${p.weight}`}
+                            alt={`Andhra ${p.name} — made from an East Godavari recipe, ${p.weight}`}
                             width={400}
                             height={400}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"

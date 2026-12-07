@@ -123,7 +123,7 @@ export default function PodiPage() {
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <h1 className="text-3xl sm:text-4xl font-heading text-gray-900">Andhra Podi</h1>
-              <p className="text-sm text-gray-500 mt-1.5 max-w-xl">9 authentic Telugu gun powders — Kandi Podi, Idly Podi, Moringa, Nuvvula & more. All handcrafted with no preservatives or artificial additives.</p>
+              <p className="text-sm text-gray-500 mt-1.5 max-w-xl">9 authentic Telugu gun powders — Kandi Podi, Idly Podi, Moringa, Nuvvula & more. All handcrafted with no artificial preservatives or artificial additives.</p>
             </div>
             <div className="relative">
               <label htmlFor="sort-podi" className="sr-only">Sort products</label>

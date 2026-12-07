@@ -4,11 +4,26 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   async rewrites() {
-    return [
-      // Meta Commerce Manager product feed — public URL stays outside /api/
-      // (robots.txt disallows /api/). Handler: pages/api/meta-catalog.js
-      { source: '/meta-catalog.xml', destination: '/api/meta-catalog' },
-    ];
+    return {
+      beforeFiles: [
+        // Pouch landing URL used by product feeds and listing cards. Serves the
+        // pre-rendered pouch variant (pouch price, image and offer) while the
+        // address bar keeps /pickles/<slug>?packaging=pouch.
+        // Page: pages/pickles/[slug]/pouch.js
+        {
+          source: '/pickles/:slug',
+          has: [{ type: 'query', key: 'packaging', value: 'pouch' }],
+          destination: '/pickles/:slug/pouch',
+        },
+      ],
+      afterFiles: [
+        // Meta Commerce Manager product feed — public URL stays outside /api/
+        // (robots.txt disallows /api/). Handler: pages/api/meta-catalog.js
+        { source: '/meta-catalog.xml', destination: '/api/meta-catalog' },
+        // Google Merchant Center product feed. Handler: pages/api/google-merchant.js
+        { source: '/google-merchant.xml', destination: '/api/google-merchant' },
+      ],
+    };
   },
   async redirects() {
     return [
@@ -46,6 +61,8 @@ const nextConfig = {
       { source: '/pickleinfo', has: [{ type: 'query', key: 'type', value: 'Amla' }],       destination: '/pickles/andhra-amla-pickle',        permanent: true },
       { source: '/pickleinfo', has: [{ type: 'query', key: 'type', value: 'Curry' }],      destination: '/pickles/andhra-curry-leaves-pickle',permanent: true },
       { source: '/pickleinfo', has: [{ type: 'query', key: 'type', value: 'GreenChilli' }],destination: '/pickles/andhra-green-chilli-pickle',permanent: true },
+      // Any other /pickleinfo URL → collection (the legacy page was removed). Must stay after the rules above.
+      { source: '/pickleinfo', destination: '/pickles', permanent: true },
       // /pickles?type=veg → /pickles/veg, /pickles?type=non-veg → /pickles/non-veg
       { source: '/pickles', has: [{ type: 'query', key: 'type', value: 'veg' }],     destination: '/pickles/veg',     permanent: true },
       { source: '/pickles', has: [{ type: 'query', key: 'type', value: 'non-veg' }], destination: '/pickles/non-veg', permanent: true },

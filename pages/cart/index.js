@@ -31,8 +31,8 @@ export default function CartPage() {
             </svg>
           </div>
           <h1 id="cart-heading" className="text-2xl font-heading text-gray-900 mb-2">Your Cart</h1>
-          <p className="text-sm text-gray-500 mb-1">Cart feature coming soon!</p>
-          <p className="text-xs text-gray-400 mb-1">In the meantime, you can place your order directly via WhatsApp. Our team will respond promptly and process your order with care.</p>
+          <p className="text-sm text-gray-500 mb-1">Your cart opens from the bag icon at the top of every page.</p>
+          <p className="text-xs text-gray-400 mb-1">You can also order on WhatsApp and we will confirm your order there.</p>
           <p className="text-xs text-gray-400 mb-6">💵 Cash on Delivery available (+₹99 COD charge applies)</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link href="/home" className="btn-primary w-full sm:w-auto">Continue Shopping</Link>

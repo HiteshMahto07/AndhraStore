@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Ahmedabad — Order Online | Andhra Store';
-const pageDesc  = 'Order authentic Andhra pickles with home delivery to Ahmedabad in 1-2 days. Mango Avakaya, Gongura, Chicken Pickle and more. Made fresh in Daman — only 350 km away. No preservatives.';
+const pageDesc  = 'Order authentic Andhra pickles with home delivery to Ahmedabad in 3–7 days. Mango Avakaya, Gongura, Chicken Pickle and more. Made fresh in Daman — only 350 km away. No artificial preservatives.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-ahmedabad`;
 
 const featuredProducts = [
@@ -21,10 +21,10 @@ const featuredProducts = [
 const cityAreas = ['Navrangpura', 'Satellite', 'Bopal', 'SG Highway', 'Prahlad Nagar', 'Vastrapur', 'Maninagar', 'Gota', 'Chandkheda', 'Naranpura', 'Bodakdev', 'Thaltej', 'Gandhinagar'];
 
 const faqs = [
-  { q: 'How long does delivery from Daman to Ahmedabad take?', a: 'Ahmedabad is about 350 km from our store in Nani Daman. Most orders arrive in 1 to 2 business days. We dispatch within 24 hours of confirmation.' },
+  { q: 'How long does delivery from Daman to Ahmedabad take?', a: 'Ahmedabad is about 350 km from our store in Nani Daman. We dispatch orders within 1–2 days of confirmation, and delivery takes 3–7 days.' },
   { q: 'Do you deliver to Gandhinagar and areas near Ahmedabad?', a: 'Yes — we deliver to Gandhinagar and all areas within Ahmedabad including Satellite, Bopal, SG Highway, Navrangpura and Maninagar.' },
   { q: 'Are Andhra pickles very spicy? I prefer mild pickle.', a: 'Lemon Pickle and Mango Avakaya are on the medium side and are the most accessible for people who prefer less heat. Our Gongura is also medium-hot, not extreme.' },
-  { q: 'What is the minimum order for free delivery to Ahmedabad?', a: 'No minimum. Free shipping on all orders to Ahmedabad, even a single jar.' },
+  { q: 'What is the minimum order for free delivery to Ahmedabad?', a: 'Orders of ₹999 and above ship free. Smaller orders pay ₹60 (₹500 to ₹998) or ₹100 (under ₹500). You can still order a single jar.' },
   { q: 'I want to send pickles as a gift to an Ahmedabad address. Is that possible?', a: 'Yes. Just enter the recipient address at checkout and we will ship directly to that Ahmedabad address. We can also add a note to the package.' },
 ];
 
@@ -38,7 +38,7 @@ const localBusinessSchema = {
   email: "Andhrastore.india@gmail.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Maharaja Complex, Jetty Road, Near Night Street, Opposite Police Station",
+    streetAddress: "Vikas Enclave, Shop No-06",
     addressLocality: "Nani Daman",
     addressRegion: "Dadra and Nagar Haveli and Daman and Diu",
     postalCode: "396210",
@@ -51,7 +51,6 @@ const localBusinessSchema = {
   ],
   openingHours: "Mo-Su 10:00-22:00",
   priceRange: "₹₹",
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", bestRating: "5", worstRating: "1", reviewCount: "500" },
 };
 
 const breadcrumbSchema = {
@@ -90,11 +89,6 @@ const whatsappIcon = (
   </svg>
 );
 
-const STARS = [1,2,3,4,5].map(s => (
-  <svg key={s} className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-  </svg>
-));
 
 export async function getStaticProps() { return { props: {} }; }
 
@@ -128,7 +122,7 @@ export default function AhmedabadPage() {
             Andhra Pickles Delivered<br />to Ahmedabad
           </h1>
           <p className="text-olive-200 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
-            We ship from Nani Daman, 350 km from Ahmedabad. Deliveries typically arrive in 1 to 2 business days. Authentic Andhra flavours that are genuinely hard to find in Gujarat.
+            We ship from Nani Daman, 350 km from Ahmedabad. Orders arrive in 3–7 days. Authentic Andhra flavours that are genuinely hard to find in Gujarat.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">Shop All Pickles</Link>
@@ -140,9 +134,9 @@ export default function AhmedabadPage() {
       <div className="bg-olive-700 py-3">
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
-          <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
-          <div><p className="font-semibold">1-2 Business Days</p><p className="text-white/60">Ahmedabad — 350 km away</p></div>
-          <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On all orders</p></div>
+          <div><p className="font-semibold">No Artificial Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
+          <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Ahmedabad — 350 km away</p></div>
+          <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
       </div>
 
@@ -162,9 +156,9 @@ export default function AhmedabadPage() {
           <SectionHeading label="Delivery" title='Ahmedabad Delivery Info' id="delivery-heading" />
           <div className="grid sm:grid-cols-3 gap-4 mb-8">
             {[
-              { title: 'Delivery Time',   value: '1-2 Business Days', sub: 'Daman to Ahmedabad — 350 km' },
-              { title: 'Shipping Charge', value: 'Free', sub: 'On all orders to Ahmedabad' },
-              { title: 'Dispatch',        value: 'Within 24 Hours', sub: 'Of order confirmation' },
+              { title: 'Delivery Time',   value: '3–7 Days', sub: 'Daman to Ahmedabad — 350 km' },
+              { title: 'Shipping Charge', value: 'Free above ₹999', sub: '₹60–₹100 on smaller orders' },
+              { title: 'Dispatch',        value: '1–2 Days', sub: 'After order confirmation' },
             ].map((d) => (
               <div key={d.title} className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 text-center">
                 <p className="text-[11px] font-bold text-olive-600 uppercase tracking-wider mb-1">{d.title}</p>
@@ -189,35 +183,15 @@ export default function AhmedabadPage() {
           <SectionHeading label="Why Choose Us" title='Why Ahmedabad Customers Order from Andhra Store' id="why-heading" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: 'Genuine Andhra Taste', desc: 'These are not Gujarat-style pickles or adjusted-for-local-taste versions. This is actual Andhra avakaya, gongura and karam exactly as made in East Godavari.' },
+              { title: 'Genuine Andhra Taste', desc: 'These are not Gujarat-style pickles or adjusted-for-local-taste versions. This is Andhra avakaya, gongura and karam made to East Godavari family recipes.' },
               { title: '350 km Away', desc: 'We are one of the closest authentic Andhra food sources to Ahmedabad. Orders placed today typically arrive the day after tomorrow.' },
-              { title: 'No Preservatives', desc: 'Cold-pressed oil, Guntur chillies, fenugreek, mustard — the original ingredients. No artificial preservatives or colour.' },
+              { title: 'No Artificial Preservatives', desc: 'Cold-pressed oil, Guntur chillies, fenugreek, mustard — the original ingredients. No artificial preservatives or colour.' },
               { title: 'Good for Gifting', desc: 'A jar of Mango Avakaya or Gongura makes a genuinely useful gift for anyone from the South settled in Ahmedabad. We pack securely for courier.' },
             ].map((w) => (
               <div key={w.title} className="rounded-xl border border-gray-100 bg-gray-50 p-5">
                 <div className="w-8 h-1 bg-brand-500 rounded-full mb-3" />
                 <h3 className="text-sm font-bold text-gray-900 mb-2">{w.title}</h3>
                 <p className="text-xs text-gray-500 leading-relaxed">{w.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-pad bg-cream" aria-labelledby="reviews-heading">
-        <div className="container-main">
-          <SectionHeading label="Customer Reviews" title='What Ahmedabad Customers Say' id="reviews-heading" />
-          <div className="grid sm:grid-cols-3 gap-4">
-            {[
-              { name: 'Ankit P.', loc: 'Satellite, Ahmedabad', text: 'My wife is from Andhra and she has been missing good avakaya since we moved here 4 years ago. This is genuinely the best she has had outside Andhra. Very happy with the order.' },
-              { name: 'Kavitha R.', loc: 'Bopal, Ahmedabad', text: 'Ordered gongura and lemon pickle. The gongura especially is excellent the sour-spicy balance is exactly right. Arrived well packed in 2 days. Will reorder.' },
-              { name: 'Manish D.', loc: 'Navrangpura, Ahmedabad', text: 'Bought as a gift for a colleague from Andhra. He said it was very close to home taste. Good quality, secure packaging, delivered on time.' },
-            ].map((t) => (
-              <div key={t.name} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
-                <div className="flex gap-0.5 mb-3">{STARS}</div>
-                <p className="text-sm text-gray-600 leading-relaxed mb-3">&ldquo;{t.text}&rdquo;</p>
-                <p className="text-sm font-semibold text-gray-800">{t.name}</p>
-                <p className="text-[11px] text-gray-400">{t.loc}</p>
               </div>
             ))}
           </div>
@@ -234,7 +208,7 @@ export default function AhmedabadPage() {
       <section className="section-pad bg-olive-800 text-white" aria-label="Order CTA">
         <div className="container-main text-center">
           <h2 className="text-2xl sm:text-3xl font-heading font-bold mb-3">Ready to Order?</h2>
-          <p className="text-olive-200 text-sm max-w-md mx-auto mb-6">Order today. Delivered to Ahmedabad in 1 to 2 business days from Daman.</p>
+          <p className="text-olive-200 text-sm max-w-md mx-auto mb-6">Order today. Delivered to Ahmedabad in 3–7 days from Daman.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">Shop All Pickles</Link>
             <Link href="https://wa.me/918758302568" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">{whatsappIcon} Order via WhatsApp</Link>

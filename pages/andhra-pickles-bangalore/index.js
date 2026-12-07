@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Bangalore — Order Online | Andhra Store';
-const pageDesc  = 'Order authentic Andhra pickles with delivery to Bangalore in 4-5 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no preservatives. Free shipping pan-India.';
+const pageDesc  = 'Order authentic Andhra pickles with delivery to Bangalore in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no artificial preservatives. Free shipping above ₹999.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-bangalore`;
 
 const featuredProducts = [
@@ -21,10 +21,10 @@ const featuredProducts = [
 const cityAreas = ['Koramangala', 'Indiranagar', 'Whitefield', 'Electronic City', 'HSR Layout', 'JP Nagar', 'Jayanagar', 'BTM Layout', 'Marathahalli', 'Bellandur', 'Sarjapur Road', 'Hebbal', 'Yelahanka'];
 
 const faqs = [
-  { q: 'How long does delivery to Bangalore take?', a: 'Bangalore is about 1,500 km from our store in Nani Daman. Orders typically arrive in 4 to 5 business days via courier. We dispatch within 24 hours of confirmation.' },
+  { q: 'How long does delivery to Bangalore take?', a: 'Bangalore is about 1,500 km from our store in Nani Daman. We dispatch orders within 1–2 days of confirmation, and delivery takes 3–7 days.' },
   { q: 'Do you deliver to Electronic City and Whitefield?', a: 'Yes — we deliver across Bangalore including Electronic City, Whitefield, Koramangala, Indiranagar, HSR Layout and all other areas via courier.' },
   { q: 'Is the Andhra pickle different from Karnataka-style pickle?', a: 'Yes, quite different. Andhra pickles use more chilli, groundnut or mustard oil, and heavy fenugreek. Karnataka pickles tend to be milder and more coconut-forward.' },
-  { q: 'What is the shipping charge for Bangalore?', a: 'Free delivery on all orders. No minimum order value.' },
+  { q: 'What is the shipping charge for Bangalore?', a: 'Shipping is free on orders of ₹999 and above. Smaller orders pay ₹60 (₹500 to ₹998) or ₹100 (under ₹500).' },
   { q: 'Can I order multiple jars for my office in Whitefield?', a: 'Yes, you can order as many jars as you need. We will pack them securely and dispatch to your Whitefield address.' },
 ];
 
@@ -38,7 +38,7 @@ const localBusinessSchema = {
   email: "Andhrastore.india@gmail.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Maharaja Complex, Jetty Road, Near Night Street, Opposite Police Station",
+    streetAddress: "Vikas Enclave, Shop No-06",
     addressLocality: "Nani Daman",
     addressRegion: "Dadra and Nagar Haveli and Daman and Diu",
     postalCode: "396210",
@@ -51,7 +51,6 @@ const localBusinessSchema = {
   ],
   openingHours: "Mo-Su 10:00-22:00",
   priceRange: "₹₹",
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", bestRating: "5", worstRating: "1", reviewCount: "500" },
 };
 
 const breadcrumbSchema = {
@@ -90,11 +89,6 @@ const whatsappIcon = (
   </svg>
 );
 
-const STARS = [1,2,3,4,5].map(s => (
-  <svg key={s} className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-  </svg>
-));
 
 export async function getStaticProps() { return { props: {} }; }
 
@@ -128,7 +122,7 @@ export default function BangalorePage() {
             Authentic Andhra Pickles<br />Delivered to Bangalore
           </h1>
           <p className="text-olive-200 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
-            Made in Nani Daman with East Godavari recipes. Mango Avakaya, Gongura Pachadi, Chicken Pickle and 13 more varieties — delivered to Bangalore in 4 to 5 business days.
+            Made in Nani Daman with East Godavari recipes. Mango Avakaya, Gongura Pachadi, Chicken Pickle and 13 more varieties — delivered to Bangalore in 3–7 days.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">Shop All Pickles</Link>
@@ -140,9 +134,9 @@ export default function BangalorePage() {
       <div className="bg-olive-700 py-3">
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
-          <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
-          <div><p className="font-semibold">4-5 Business Days</p><p className="text-white/60">Bangalore — 1500 km away</p></div>
-          <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On all orders</p></div>
+          <div><p className="font-semibold">No Artificial Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
+          <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Bangalore — 1500 km away</p></div>
+          <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
       </div>
 
@@ -162,9 +156,9 @@ export default function BangalorePage() {
           <SectionHeading label="Delivery" title='Bangalore Delivery Info' id="delivery-heading" />
           <div className="grid sm:grid-cols-3 gap-4 mb-8">
             {[
-              { title: 'Delivery Time',   value: '4-5 Business Days', sub: 'Daman to Bangalore — 1500 km' },
-              { title: 'Shipping Charge', value: 'Free', sub: 'On all orders to Bangalore' },
-              { title: 'Dispatch',        value: 'Within 24 Hours', sub: 'Of order confirmation' },
+              { title: 'Delivery Time',   value: '3–7 Days', sub: 'Daman to Bangalore — 1500 km' },
+              { title: 'Shipping Charge', value: 'Free above ₹999', sub: '₹60–₹100 on smaller orders' },
+              { title: 'Dispatch',        value: '1–2 Days', sub: 'After order confirmation' },
             ].map((d) => (
               <div key={d.title} className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 text-center">
                 <p className="text-[11px] font-bold text-olive-600 uppercase tracking-wider mb-1">{d.title}</p>
@@ -189,8 +183,8 @@ export default function BangalorePage() {
           <SectionHeading label="Why Choose Us" title='Why Bangalore Customers Order from Andhra Store' id="why-heading" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: 'Andhra Recipes Not Adjusted', desc: 'Bangalore has a large South Indian food market but authentic Andhra pickle the way it is made in East Godavari is hard to find. We make the original version.' },
-              { title: 'No Preservatives', desc: 'Cold-pressed oil, Guntur chillies, rock salt and spices. The preservation comes from the ingredients, not from added chemicals.' },
+              { title: 'Andhra Recipes Not Adjusted', desc: 'Bangalore has a large South Indian food market but Andhra pickle made the East Godavari way is hard to find. We make it to the original family recipes.' },
+              { title: 'No Artificial Preservatives', desc: 'Cold-pressed oil, Guntur chillies, rock salt and spices. The preservation comes from the ingredients, not from added chemicals.' },
               { title: 'Popular with Telugu Families', desc: 'A large share of our Bangalore customers are Telugu-speaking families settled in the tech corridor. They know exactly what they are ordering and why.' },
               { title: 'Secure Packing', desc: 'Each jar is bubble-wrapped and boxed. We ship regularly to Bangalore and have refined the packing to handle the distance.' },
             ].map((w) => (
@@ -198,26 +192,6 @@ export default function BangalorePage() {
                 <div className="w-8 h-1 bg-brand-500 rounded-full mb-3" />
                 <h3 className="text-sm font-bold text-gray-900 mb-2">{w.title}</h3>
                 <p className="text-xs text-gray-500 leading-relaxed">{w.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-pad bg-cream" aria-labelledby="reviews-heading">
-        <div className="container-main">
-          <SectionHeading label="Customer Reviews" title='What Bangalore Customers Say' id="reviews-heading" />
-          <div className="grid sm:grid-cols-3 gap-4">
-            {[
-              { name: 'Kiran B.', loc: 'Koramangala, Bangalore', text: 'I have been ordering from Andhra Store for 8 months. The avakaya is consistently good same taste every time. That is rare for handmade products. Fast delivery too.' },
-              { name: 'Ananya R.', loc: 'Indiranagar, Bangalore', text: 'The gongura pachadi is the reason I keep coming back. I have tried several brands online and none of them get the sourness right the way this one does. Worth every rupee.' },
-              { name: 'Shiva K.', loc: 'Electronic City, Bangalore', text: 'Ordered chicken and prawns pickle. Both very good. The prawns pickle is properly made, not the thin oily version most sellers pass off. Arrived in 5 days, well packed.' },
-            ].map((t) => (
-              <div key={t.name} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
-                <div className="flex gap-0.5 mb-3">{STARS}</div>
-                <p className="text-sm text-gray-600 leading-relaxed mb-3">&ldquo;{t.text}&rdquo;</p>
-                <p className="text-sm font-semibold text-gray-800">{t.name}</p>
-                <p className="text-[11px] text-gray-400">{t.loc}</p>
               </div>
             ))}
           </div>

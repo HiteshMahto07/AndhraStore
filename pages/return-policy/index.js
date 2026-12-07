@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/seo';
 import { MERCHANT_RETURN_POLICY_SCHEMA } from '@/lib/schema';
 
 const pageTitle = "Return & Refund Policy | Andhra Store";
-const pageDesc = "Andhra Store's return and refund policy for food products. Understand when you qualify for a refund, how to raise a claim, and our 5–7 business day refund process.";
+const pageDesc = "Food products from Andhra Store can't be returned, but damaged, wrong or missing items are refunded in full. How to claim within 24 hours of delivery, and how refunds are paid.";
 const pageUrl = `${SITE_URL}/return-policy`;
 
 const sections = [
@@ -63,7 +63,7 @@ const sections = [
       {
         step: '04',
         title: 'Refund is initiated',
-        desc: 'Once approved, your refund is initiated within 1 business day. The amount is credited back to your original payment method via Razorpay.',
+        desc: 'Once we approve your claim, we start the refund within 1 business day. Cash on delivery orders are refunded by UPI or bank transfer, whichever you prefer; orders paid online go back to the original payment method.',
       },
     ],
   },
@@ -90,10 +90,10 @@ const sections = [
     title: 'Refund Timeline',
     content: [
       'Approved refunds are processed within 1 business day of approval.',
-      'The refund amount is credited to your original payment method — UPI, debit card, credit card, or net banking — via Razorpay.',
-      'Funds typically appear in your account within 5–7 business days from the date the refund is initiated, depending on your bank or payment provider.',
+      'Cash on delivery orders are refunded by UPI or bank transfer, whichever you prefer. We will ask for your UPI ID or account details on WhatsApp or email.',
+      'Orders paid online are refunded to the original payment method (UPI, card or net banking). The money usually reaches your account within 5–7 business days, depending on your bank.',
       'We will notify you via email and WhatsApp as soon as your refund has been initiated.',
-      'If you do not receive your refund within 7 business days, please contact us with your order ID and we will investigate with Razorpay.',
+      'If you have not received your refund within 7 business days, contact us with your order ID and we will look into it.',
     ],
   },
   {
@@ -105,14 +105,14 @@ const sections = [
     content: [
       'Orders can be cancelled before they are dispatched from our facility. Contact us immediately by phone or WhatsApp if you wish to cancel.',
       'Once an order has been dispatched and handed to our courier partner, it cannot be cancelled.',
-      'For prepaid orders cancelled before dispatch, a full refund will be issued within 5–7 business days via Razorpay.',
+      'If you paid online and cancel before dispatch, we refund the full amount to your original payment method within 5–7 business days.',
       'To check if your order has been dispatched, contact us at +91 8758302568 with your order ID.',
     ],
   },
 ];
 
 // Single source of truth — imported from lib/schema.js.
-// Type is MerchantReturnFiniteReturnWindow (7 days) with food-product caveat.
+// Type is MerchantReturnNotPermitted: food can't be returned; damaged/wrong items are refunded (see lib/schema.js).
 // Do NOT redefine inline — keep in sync with _app.js global injection.
 const returnPolicySchema = MERCHANT_RETURN_POLICY_SCHEMA;
 
@@ -145,7 +145,7 @@ export default function ReturnPolicy() {
         <meta property="og:description" content={pageDesc} />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:image"        content={`${SITE_URL}/pickle17.jpeg`} />
-        <meta property="og:image:alt"    content="Andhra Store return and refund policy — food products, 7-day claim window" />
+        <meta property="og:image:alt"    content="Andhra Store return and refund policy for food products" />
         <meta property="og:image:width"  content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:title" content={pageTitle} />
