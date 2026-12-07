@@ -3,15 +3,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Head from 'next/head';
 import { motion } from 'motion/react';
-import { ArrowRight, HandHeart, Leaf, Truck, Star, Flame, Wheat, MapPin, PackageCheck } from 'lucide-react';
+import { ArrowRight, HandHeart, Leaf, Truck, Flame, Wheat, MapPin, PackageCheck } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/components/HeroSection';
 import CategoryCard from '@/components/CategoryCard';
 import ProductCard from '@/components/ProductCard';
 import PickleData from '@/data/pickles.json';
-import { PRODUCT_REVIEWS } from '@/lib/reviews';
-import { SITE_URL, PRODUCT_RATINGS } from '@/lib/seo';
+import { SITE_URL } from '@/lib/seo';
 import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/schema';
 
 const byType = Object.fromEntries(PickleData.map((product) => [product.type, product]));
@@ -22,7 +21,6 @@ const toCard = (product) => ({
   imageAlt: product.image[0]?.alt,
   price: product.amount,
   badge: product.badge,
-  rating: PRODUCT_RATINGS[product.type],
 });
 
 const categories = ['Chicken', 'Mango', 'Prawns', 'Ginger', 'Garlic', 'RedChilli'].map((type) => ({
@@ -33,7 +31,6 @@ const categories = ['Chicken', 'Mango', 'Prawns', 'Ginger', 'Garlic', 'RedChilli
 }));
 const bestSellers = ['Chicken', 'Meat', 'Prawns', 'Fish'].map((type) => toCard(byType[type]));
 const vegPickles = ['Mango', 'Gongura', 'Garlic', 'Ginger'].map((type) => toCard(byType[type]));
-const featuredReviews = [PRODUCT_REVIEWS.Mango[0], PRODUCT_REVIEWS.Chicken[0], PRODUCT_REVIEWS.Gongura[0]];
 
 const pageTitle = 'Andhra Pickles Online - Authentic & Homemade | Andhra Store';
 const pageDesc = 'Shop authentic Andhra pickles online - Mango Avakaya, Gongura, Chicken & 11 more. Made in Daman from East Godavari recipes. No preservatives. Free delivery above ₹999.';
@@ -69,18 +66,6 @@ const SectionIntro = ({ eyebrow, title, copy, id, action, tone = 'light' }) => (
   </div>
 );
 
-const ReviewStars = ({ value }) => {
-  const rating = Math.max(0, Math.min(5, Number(value)));
-
-  return (
-    <div className="flex items-center gap-1 text-amber-400" role="img" aria-label={`${rating} out of 5 stars`}>
-      {Array.from({ length: 5 }).map((_, index) => (
-        <Star key={index} className={`h-4 w-4 ${index < Math.round(rating) ? 'fill-current' : 'text-white/25'}`} strokeWidth={1.8} aria-hidden="true" />
-      ))}
-    </div>
-  );
-};
-
 export default function HomePage() {
   return (
     <>
@@ -112,10 +97,10 @@ export default function HomePage() {
               { icon: HandHeart, title: 'Handmade', copy: 'Traditional recipes' },
               { icon: Leaf, title: 'No Preservatives', copy: 'Pure and natural' },
               { icon: Truck, title: 'Pan-India Delivery', copy: 'Delivered in 3–7 days' },
-              { icon: Star, title: 'Customer Rating', copy: 'Mango Avakaya: 4.9/5' },
+              { icon: PackageCheck, title: 'FSSAI Registered', copy: 'Reg. No. 23223002000310' },
             ].map(({ icon: Icon, title, copy }) => (
               <div key={title} className="flex items-center gap-3 border-white/10 lg:border-r lg:last:border-r-0">
-                <Icon className={`h-5 w-5 shrink-0 text-brand-300 ${title === 'Customer Rating' ? 'fill-current' : ''}`} strokeWidth={1.6} aria-hidden="true" />
+                <Icon className="h-5 w-5 shrink-0 text-brand-300" strokeWidth={1.6} aria-hidden="true" />
                 <div><p className="text-xs font-bold sm:text-sm">{title}</p><p className="mt-0.5 text-[10px] text-white/60 sm:text-xs">{copy}</p></div>
               </div>
             ))}
@@ -198,21 +183,6 @@ export default function HomePage() {
             <SectionIntro eyebrow="Plant-based favourites" title="Vegetarian Collection" copy="Mango, gongura, garlic and ginger pickles made in the Andhra tradition." id="veg-heading" action={<ArrowLink href="/pickles/veg">Explore Vegetarian Pickles</ArrowLink>} />
             <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{vegPickles.map((product) => <ProductCard key={product.type} {...product} showCart listName="Homepage Vegetarian Collection" />)}</div>
             <div className="mt-6 sm:hidden"><ArrowLink href="/pickles/veg">Explore Vegetarian Pickles</ArrowLink></div>
-          </div>
-        </RevealSection>
-
-        <RevealSection className="bg-olive-900 py-10 text-white md:py-16" labelledby="reviews-heading">
-          <div className="container-main">
-            <SectionIntro eyebrow="Customer notes" title="Loved Across India" copy="A few words customers have shared about their Andhra Store favourites." id="reviews-heading" tone="dark" />
-            <div className="grid gap-4 md:grid-cols-3">
-              {featuredReviews.map((review) => (
-                <article key={`${review.author.name}-${review.datePublished}`} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.06] p-5 md:min-h-[260px] md:p-6">
-                  <ReviewStars value={review.reviewRating.ratingValue} />
-                  <p className="mt-5 flex-1 text-sm leading-7 text-white/75">&ldquo;{review.reviewBody}&rdquo;</p>
-                  <div className="mt-5 border-t border-white/10 pt-4"><p className="text-sm font-bold">{review.author.name}</p><p className="mt-1 text-[10px] uppercase tracking-widest text-white/40">Customer review</p></div>
-                </article>
-              ))}
-            </div>
           </div>
         </RevealSection>
 

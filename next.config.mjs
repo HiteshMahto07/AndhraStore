@@ -59,6 +59,8 @@ const nextConfig = {
       { source: '/pickleinfo', has: [{ type: 'query', key: 'type', value: 'Amla' }],       destination: '/pickles/andhra-amla-pickle',        permanent: true },
       { source: '/pickleinfo', has: [{ type: 'query', key: 'type', value: 'Curry' }],      destination: '/pickles/andhra-curry-leaves-pickle',permanent: true },
       { source: '/pickleinfo', has: [{ type: 'query', key: 'type', value: 'GreenChilli' }],destination: '/pickles/andhra-green-chilli-pickle',permanent: true },
+      // Any other /pickleinfo URL → collection (the legacy page was removed). Must stay after the rules above.
+      { source: '/pickleinfo', destination: '/pickles', permanent: true },
       // /pickles?type=veg → /pickles/veg, /pickles?type=non-veg → /pickles/non-veg
       { source: '/pickles', has: [{ type: 'query', key: 'type', value: 'veg' }],     destination: '/pickles/veg',     permanent: true },
       { source: '/pickles', has: [{ type: 'query', key: 'type', value: 'non-veg' }], destination: '/pickles/non-veg', permanent: true },

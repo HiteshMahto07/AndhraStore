@@ -72,10 +72,8 @@ function buildProductSchema({
   additionalType,
   name,
   description,
-  rating,
   additionalProp = [],
   sku,
-  reviews = [],
 }) {
   const basePrice = product.amount;   // 250g unit price — the only real inventory SKU
 
@@ -168,17 +166,6 @@ function buildProductSchema({
         },
       ],
     },
-
-    // Individual reviews
-    ...(reviews.length > 0 ? { review: reviews } : {}),
-
-    aggregateRating: {
-      '@type'      : 'AggregateRating',
-      ratingValue  : String(rating?.rating ?? 4.5),
-      reviewCount  : String(rating?.count  ?? 80),
-      bestRating   : '5',
-      worstRating  : '1',
-    },
   };
 }
 
@@ -201,7 +188,6 @@ const MOCK_PRODUCTS = [
       additionalType : 'https://schema.org/FoodProduct',
       name           : 'Andhra Mango Pickle — Avakaya',
       description    : 'Traditional Avakaya made with raw Totapuri mangoes, Guntur red chilli powder, and cold-pressed groundnut oil. No vinegar, no preservatives.',
-      rating         : { rating: 4.8, count: 142 },
       additionalProp : [
         { '@type': 'PropertyValue', name: 'Spice Level', value: 'Extra Hot'                   },
         { '@type': 'PropertyValue', name: 'Net Weight',  value: '250g'                        },
@@ -228,7 +214,6 @@ const MOCK_PRODUCTS = [
       additionalType : 'https://schema.org/FoodProduct',
       name           : 'Andhra Kandi Podi',
       description    : 'Stone-ground kandi podi from roasted toor dal, dried red chillies, garlic, and cumin. Mix with rice and ghee.',
-      rating         : { rating: 4.6, count: 87 },
       additionalProp : [
         { '@type': 'PropertyValue', name: 'Spice Level', value: 'Hot' },
         { '@type': 'PropertyValue', name: 'Net Weight',  value: '100g / 200g' },
@@ -253,7 +238,6 @@ const MOCK_PRODUCTS = [
       additionalType : 'https://schema.org/FoodProduct',
       name           : 'Chegodi — Andhra Rice Flour Rings',
       description    : 'Deep-fried chegodi made from rice flour, sesame seeds, and cumin. A staple Andhra teatime snack.',
-      rating         : { rating: 4.5, count: 63 },
       sku            : 'AS-CHEGODI-150',
     },
   },
@@ -274,7 +258,6 @@ const MOCK_PRODUCTS = [
       additionalType : 'https://schema.org/FoodProduct',
       name           : 'Ariselu — Traditional Andhra Jaggery Rice Cake',
       description    : 'Ariselu made with freshly ground rice flour, unrefined jaggery syrup (bellam), and fried in pure sesame oil. A Sankranti festival staple.',
-      rating         : { rating: 4.7, count: 95 },
       sku            : 'AS-ARISELU-250',
     },
   },

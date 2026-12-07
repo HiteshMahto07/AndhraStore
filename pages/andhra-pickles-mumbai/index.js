@@ -66,13 +66,6 @@ const localBusinessSchema = {
   areaServed: { "@type": "City", name: "Mumbai" },
   openingHours: "Mo-Su 10:00-22:00",
   priceRange: "₹₹",
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    bestRating: "5",
-    worstRating: "1",
-    reviewCount: "500",
-  },
 };
 
 const breadcrumbSchema = {
@@ -124,11 +117,11 @@ const trustBadges = [
     ),
   },
   {
-    text: '4.9/5 Rating',
-    sub: '500+ happy customers',
+    text: 'Cash on Delivery',
+    sub: 'Available (+₹99)',
     icon: (
-      <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+      <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     ),
   },
@@ -296,34 +289,6 @@ export default function MumbaiPage() {
                 <div className="w-8 h-1 bg-brand-500 rounded-full mb-3" />
                 <h3 className="text-sm font-bold text-gray-900 mb-2">{w.title}</h3>
                 <p className="text-xs text-gray-500 leading-relaxed">{w.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-pad bg-cream" aria-labelledby="mumbai-reviews-heading">
-        <div className="container-main">
-          <SectionHeading label="Customer Reviews" title="What Mumbai Customers Say" id="mumbai-reviews-heading" />
-          <div className="grid sm:grid-cols-3 gap-4">
-            {[
-              { name: 'Sneha D.', loc: 'Mumbai', text: 'Ordered the combo pack — every single variant was delicious. Fresh and authentic! The packaging was very secure and the pickles arrived in perfect condition.' },
-              { name: 'Ramesh T.', loc: 'Andheri, Mumbai', text: 'Being from Andhra but settled in Mumbai for 12 years, I was craving real avakaya. Andhra Store delivered exactly what I remembered from home. Ordered again last week.' },
-              { name: 'Kavya S.', loc: 'Bandra, Mumbai', text: 'The gongura pachadi is absolutely perfect — not too sour, just right. Shipping to Bandra was quick, got it in 2 days from placing the order. Will keep reordering!' },
-            ].map((t) => (
-              <div key={t.name} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
-                <div className="flex gap-0.5 mb-3" aria-label="5 stars rating">
-                  {[1, 2, 3, 4, 5].map((s) => (
-                    <svg key={s} className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-sm text-gray-600 leading-relaxed mb-3">&ldquo;{t.text}&rdquo;</p>
-                <div>
-                  <p className="text-sm font-semibold text-gray-800">{t.name}</p>
-                  <p className="text-[11px] text-gray-400">{t.loc}</p>
-                </div>
               </div>
             ))}
           </div>

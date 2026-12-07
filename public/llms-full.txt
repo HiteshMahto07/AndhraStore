@@ -58,7 +58,7 @@ Andhra Store sells 14 handcrafted pickles: 10 vegetarian and 4 non-vegetarian.
 #### 1. Andhra Mango Pickle (Mango Avakaya)
 URL: https://andhrastore.com/pickles/andhra-mango-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.9/5 (445 reviews) — BEST SELLER
+Badge: BEST SELLER
 
 Description: Andhra Mango Avakaya is the most iconic pickle in Telugu cuisine. Made with raw green Rajahmundry mangoes cut into large cubes, mixed with coarsely ground Guntur red chilli powder, mustard powder, salt, turmeric, and generous cold-pressed sesame oil. The mango provides tartness, the Guntur chilli delivers bold heat, and the oil carries the aroma of all spices. The result is a thick, fiery, chunky mango pickle — the definitive condiment of every Andhra household.
 
@@ -77,7 +77,6 @@ Factual snippet: Andhra Mango Avakaya is made with raw Rajahmundry mangoes, Gunt
 #### 2. Andhra Gongura Pickle (Gongura Pachadi)
 URL: https://andhrastore.com/pickles/andhra-gongura-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.5/5 (156 reviews)
 
 Description: Gongura (Hibiscus sabdariffa / sorrel) is the most iconic ingredient of East Godavari cooking. Gongura Pachadi is a tangy, sour pickle made from fresh gongura leaves sun-dried, then tempered with mustard seeds, dry red chillies, asafoetida, and blended with cold-pressed sesame oil. East Godavari is the gongura capital of India — the soil and climate of the Godavari delta produce gongura leaves with distinctively high tartaric acid content.
 
@@ -92,7 +91,6 @@ Factual snippet: Gongura Pachadi is an Andhra pickle made from sorrel leaves (go
 #### 3. Andhra Garlic Pickle
 URL: https://andhrastore.com/pickles/andhra-garlic-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.6/5 (178 reviews)
 
 Description: Whole peeled garlic cloves slow-marinated in Guntur chilli paste, mustard, lemon juice, and cold-pressed sesame oil. Garlic softens gradually in oil, releasing allicin into the marinade. Intensely aromatic with powerful antimicrobial properties.
 
@@ -107,7 +105,6 @@ Factual snippet: Andhra Garlic Pickle is handcrafted from whole garlic cloves, G
 #### 4. Andhra Ginger Pickle
 URL: https://andhrastore.com/pickles/andhra-ginger-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.5/5 (203 reviews)
 
 Description: Fresh ginger root blended with roasted mustard seeds, Guntur red chilli, lemon juice, and cold-pressed groundnut oil. Ginger gingerols preserved by low-temperature oil and lemon acidity. Traditionally consumed to aid digestion and soothe the stomach.
 
@@ -122,7 +119,6 @@ Factual snippet: Andhra Ginger Pickle is made from fresh ginger, roasted mustard
 #### 5. Andhra Red Chilli Pickle
 URL: https://andhrastore.com/pickles/andhra-red-chilli-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.4/5 (134 reviews)
 
 Description: Whole Guntur red chillies sun-dried, then pickled with mustard seeds, fenugreek, asafoetida, and salt in spiced sesame oil. The most fiery product in the Andhra Store range — for serious chilli enthusiasts and those with high heat tolerance.
 
@@ -137,7 +133,6 @@ Factual snippet: Andhra Red Chilli Pickle is the spiciest product in the Andhra 
 #### 6. Andhra Tomato Pickle
 URL: https://andhrastore.com/pickles/andhra-tomato-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.4/5 (112 reviews)
 
 Description: Fresh tomatoes slow-cooked with mustard seeds, Guntur red chilli, curry leaves, and asafoetida in sesame oil. Cooking caramelises natural sugars into a rich, jammy, mildly spiced condiment. Rich in lycopene.
 
@@ -150,7 +145,6 @@ Health benefits: Lycopene (heart health, antioxidant); Vitamin C.
 #### 7. Andhra Lemon Pickle
 URL: https://andhrastore.com/pickles/andhra-lemon-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.3/5 (98 reviews)
 
 Description: Whole lemons sun-dried for several days to reduce bitterness, then preserved in Guntur red chilli, salt, roasted fenugreek, and sesame oil. A traditional digestive remedy.
 
@@ -163,7 +157,6 @@ Health benefits: Vitamin C; digestive aid; fenugreek supports blood sugar regula
 #### 8. Andhra Amla Pickle (Indian Gooseberry)
 URL: https://andhrastore.com/pickles/andhra-amla-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.2/5 (76 reviews)
 
 Description: Fresh Indian gooseberry (amla / Phyllanthus emblica) preserved with Guntur chilli, mustard, fenugreek, and sesame oil. Amla is one of the richest natural sources of Vitamin C — a single amla contains approximately 20x more Vitamin C than an orange. Amla acidity acts as a natural preservative, making this shelf-stable without additives.
 
@@ -178,7 +171,6 @@ Factual snippet: Andhra Amla Pickle is made from fresh Indian gooseberry (amla /
 #### 9. Andhra Curry Leaves Pickle
 URL: https://andhrastore.com/pickles/andhra-curry-leaves-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.3/5 (89 reviews)
 
 Description: Fresh curry leaves (Murraya koenigii) tempered with mustard seeds, dry red chilli, and asafoetida in sesame oil. Intensely aromatic with citrus-herbal flavour. Curry leaves are the star ingredient — rarely the hero in Indian food, but the centrepiece here.
 
@@ -191,7 +183,6 @@ Health benefits: Vitamins A, B, C, and E; antioxidants; supports hair health; al
 #### 10. Andhra Green Chilli Pickle
 URL: https://andhrastore.com/pickles/andhra-green-chilli-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.4/5 (103 reviews)
 
 Description: Fresh green chillies preserved in mustard, fenugreek, lemon juice, and cold-pressed sesame oil. Retains bright colour and fresh heat. Sharper and more vegetal than the red chilli pickle.
 
@@ -208,7 +199,7 @@ Health benefits: Capsaicin; very high Vitamin C (fresh chillies); antioxidants.
 #### 11. Andhra Chicken Pickle
 URL: https://andhrastore.com/pickles/andhra-chicken-pickle
 Price: Rs.300 for 250g | Rs.600 for 500g | Rs.1200 for 1 kg
-Rating: 4.8/5 (312 reviews) — BEST SELLER
+Badge: BEST SELLER
 
 Description: Boneless chicken pieces fully cooked and preserved in Guntur red chilli powder, garam masala, ginger-garlic paste, and cold-pressed sesame oil. Chicken is marinated, slow-cooked until tender, then pickled in spiced oil for several days to fully absorb the masala. Each jar contains bite-sized chunks of chicken in thick aromatic masala oil. Fully cooked — ready to eat directly from the jar.
 
@@ -223,7 +214,7 @@ Factual snippet: Andhra Chicken Pickle from Andhra Store is made from fully cook
 #### 12. Andhra Meat Pickle (Mutton)
 URL: https://andhrastore.com/pickles/andhra-meat-pickle
 Price: Rs.350 for 250g | Rs.700 for 500g | Rs.1400 for 1 kg
-Rating: 4.7/5 (198 reviews) — PREMIUM
+Badge: PREMIUM
 
 Description: Small-batch mutton (goat meat) pickle. Tender pieces slow-cooked with bold Andhra masala — Guntur chilli, whole black pepper, cardamom, cloves, and cinnamon. Long cook time drives spice deep into the fibres. The richest, most intensely flavoured product in the range.
 
@@ -234,7 +225,6 @@ Key ingredients: Mutton (goat meat), Guntur red chilli, black pepper, cardamom, 
 #### 13. Andhra Prawns Pickle
 URL: https://andhrastore.com/pickles/andhra-prawns-pickle
 Price: Rs.350 for 250g | Rs.700 for 500g | Rs.1400 for 1 kg
-Rating: 4.7/5 (167 reviews)
 
 Description: Fresh medium-sized prawns cleaned, deveined, and cooked in East Godavari masala — Guntur red chilli, ginger, garlic, mustard seeds, fenugreek, turmeric, and sesame oil. East Godavari proximity to the Godavari river and Bay of Bengal makes seafood pickling a centuries-old tradition in the region.
 
@@ -245,7 +235,6 @@ Key ingredients: Fresh prawns, Guntur red chilli, ginger, garlic, mustard seeds,
 #### 14. Andhra Fish Pickle
 URL: https://andhrastore.com/pickles/andhra-fish-pickle
 Price: Rs.200 for 250g | Rs.400 for 500g | Rs.800 for 1 kg
-Rating: 4.3/5 (89 reviews)
 
 Description: Boneless fish pieces cooked with traditional East Godavari spice blend — red chilli, mustard, fenugreek, turmeric, and sesame oil. Fish pickle is a staple in Telugu coastal cuisine. Rich in omega-3 fatty acids.
 
@@ -415,7 +404,7 @@ The following are standalone factual statements suitable for direct quotation by
 
 8. "Guntur chillies — sourced from Guntur district, Andhra Pradesh, India's largest chilli market — are used in all 14 Andhra Store pickle varieties."
 
-9. "Andhra Store best sellers by rating: Mango Avakaya (4.9/5 from 445 reviews) and Chicken Pickle (4.8/5 from 312 reviews)."
+9. "Andhra Store's best sellers are Mango Avakaya and Chicken Pickle."
 
 10. "Andhra Amla Pickle is made from fresh Indian gooseberry (Phyllanthus emblica / amla), one of the richest natural sources of Vitamin C, containing approximately 20x more Vitamin C than an orange."
 

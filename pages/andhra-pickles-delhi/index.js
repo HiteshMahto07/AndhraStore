@@ -52,7 +52,6 @@ const localBusinessSchema = {
   ],
   openingHours: "Mo-Su 10:00-22:00",
   priceRange: "₹₹",
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", bestRating: "5", worstRating: "1", reviewCount: "500" },
 };
 
 const breadcrumbSchema = {
@@ -91,11 +90,6 @@ const whatsappIcon = (
   </svg>
 );
 
-const STARS = [1,2,3,4,5].map(s => (
-  <svg key={s} className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-  </svg>
-));
 
 export async function getStaticProps() { return { props: {} }; }
 
@@ -199,26 +193,6 @@ export default function DelhiPage() {
                 <div className="w-8 h-1 bg-brand-500 rounded-full mb-3" />
                 <h3 className="text-sm font-bold text-gray-900 mb-2">{w.title}</h3>
                 <p className="text-xs text-gray-500 leading-relaxed">{w.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-pad bg-cream" aria-labelledby="reviews-heading">
-        <div className="container-main">
-          <SectionHeading label="Customer Reviews" title='What Delhi NCR Customers Say' id="reviews-heading" />
-          <div className="grid sm:grid-cols-3 gap-4">
-            {[
-              { name: 'Padma V.', loc: 'South Delhi', text: 'I am from Guntur, posted in Delhi for work. Ordering from Andhra Store every month. The avakaya is the real thing — not some Gujarati or Punjabi version adjusted to be mild. Worth it completely.' },
-              { name: 'Arun M.', loc: 'Noida', text: 'Tried the gongura pachadi for the first time — brilliant. I had eaten it at a friend place in Hyderabad but never knew where to order online. This is exactly what I was looking for. Fast delivery too.' },
-              { name: 'Sneha T.', loc: 'Gurgaon', text: 'Ordered a combination — mango, chicken, and ginger pickle. All three arrived well packed, nothing leaked. Ginger pickle is very different from what I expected, in a good way. Will order again.' },
-            ].map((t) => (
-              <div key={t.name} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
-                <div className="flex gap-0.5 mb-3">{STARS}</div>
-                <p className="text-sm text-gray-600 leading-relaxed mb-3">&ldquo;{t.text}&rdquo;</p>
-                <p className="text-sm font-semibold text-gray-800">{t.name}</p>
-                <p className="text-[11px] text-gray-400">{t.loc}</p>
               </div>
             ))}
           </div>

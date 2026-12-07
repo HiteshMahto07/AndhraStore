@@ -8,7 +8,6 @@ import Head from 'next/head';
 import PodiData from '@/data/podi.json';
 import { SITE_URL } from '@/lib/seo';
 import { buildProductSchema, buildBreadcrumbSchema, buildFaqSchema, buildSpeakableSchema } from '@/lib/schema';
-import { PRODUCT_REVIEWS } from '@/lib/reviews';
 import { pushViewItem } from '@/lib/analytics';
 import { useCart } from '@/context/CartContext';
 
@@ -65,12 +64,10 @@ export default function PodiDetail({ podi }) {
     additionalType: 'https://schema.org/FoodProduct',
     name:           podi.name,
     description:    podi.desc,
-    rating:         { rating: 4.4, count: 58 },
     additionalProp: [
       { "@type": "PropertyValue", name: "Spice Level", value: spiceLabel },
     ],
     sku:            podi.sku,
-    reviews:        PRODUCT_REVIEWS[podi.type] || [],
   });
   const speakableSchema = buildSpeakableSchema(podi.name, pageUrl);
 

@@ -9,7 +9,6 @@ import {
   SITE_URL,
   PRODUCT_SEO_NAMES,
   PRODUCT_SHORT_DESCS,
-  PRODUCT_RATINGS,
   PRODUCT_SPICE_LEVELS,
   TYPE_TO_SLUG,
 } from '@/lib/seo';
@@ -123,13 +122,6 @@ const itemListSchema = {
         priceCurrency:  "INR",
         price:          p.price,
         availability:   "https://schema.org/InStock",
-      },
-      aggregateRating: {
-        "@type":       "AggregateRating",
-        ratingValue:   String(PRODUCT_RATINGS[p.type]?.rating || 4.5),
-        bestRating:    "5",
-        worstRating:   "1",
-        reviewCount:   String(PRODUCT_RATINGS[p.type]?.count || 100),
       },
     },
   })),
@@ -324,7 +316,6 @@ export default function ShopPage() {
 
               <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-5">
                 {filtered.map((p, idx) => {
-                  const rating    = PRODUCT_RATINGS[p.type]?.rating || 4.5;
                   const origPrice = Math.round(p.price * 1.2);
                   const discount  = Math.round(((origPrice - p.price) / origPrice) * 100);
                   const spiceDots = SPICE_DOTS[p.spiceLevel] || 2;
@@ -364,12 +355,6 @@ export default function ShopPage() {
                       <div className="p-4">
                         {/* Rating + spice row */}
                         <div className="flex items-center justify-between mb-2">
-                          <div className="flex items-center gap-1" aria-label={`Rating: ${rating} stars`}>
-                            <svg className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                            </svg>
-                            <span className="text-xs font-semibold text-gray-700">{rating}</span>
-                          </div>
                           {/* Spice dots */}
                           <div className={`flex items-center gap-0.5 ${spiceColor}`} aria-label={`Spice level: ${PRODUCT_SPICE_LEVELS[p.type]?.label}`}>
                             {[1,2,3,4].map(d => (

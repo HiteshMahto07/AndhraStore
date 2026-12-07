@@ -51,7 +51,6 @@ const localBusinessSchema = {
   ],
   openingHours: "Mo-Su 10:00-22:00",
   priceRange: "₹₹",
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", bestRating: "5", worstRating: "1", reviewCount: "500" },
 };
 
 const breadcrumbSchema = {
@@ -90,11 +89,6 @@ const whatsappIcon = (
   </svg>
 );
 
-const STARS = [1,2,3,4,5].map(s => (
-  <svg key={s} className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-  </svg>
-));
 
 export async function getStaticProps() { return { props: {} }; }
 
@@ -198,26 +192,6 @@ export default function BangalorePage() {
                 <div className="w-8 h-1 bg-brand-500 rounded-full mb-3" />
                 <h3 className="text-sm font-bold text-gray-900 mb-2">{w.title}</h3>
                 <p className="text-xs text-gray-500 leading-relaxed">{w.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-pad bg-cream" aria-labelledby="reviews-heading">
-        <div className="container-main">
-          <SectionHeading label="Customer Reviews" title='What Bangalore Customers Say' id="reviews-heading" />
-          <div className="grid sm:grid-cols-3 gap-4">
-            {[
-              { name: 'Kiran B.', loc: 'Koramangala, Bangalore', text: 'I have been ordering from Andhra Store for 8 months. The avakaya is consistently good same taste every time. That is rare for handmade products. Fast delivery too.' },
-              { name: 'Ananya R.', loc: 'Indiranagar, Bangalore', text: 'The gongura pachadi is the reason I keep coming back. I have tried several brands online and none of them get the sourness right the way this one does. Worth every rupee.' },
-              { name: 'Shiva K.', loc: 'Electronic City, Bangalore', text: 'Ordered chicken and prawns pickle. Both very good. The prawns pickle is properly made, not the thin oily version most sellers pass off. Arrived in 5 days, well packed.' },
-            ].map((t) => (
-              <div key={t.name} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
-                <div className="flex gap-0.5 mb-3">{STARS}</div>
-                <p className="text-sm text-gray-600 leading-relaxed mb-3">&ldquo;{t.text}&rdquo;</p>
-                <p className="text-sm font-semibold text-gray-800">{t.name}</p>
-                <p className="text-[11px] text-gray-400">{t.loc}</p>
               </div>
             ))}
           </div>

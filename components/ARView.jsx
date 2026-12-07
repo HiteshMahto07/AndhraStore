@@ -530,7 +530,7 @@ export default function ARView({ pickle, onClose }) {
                 { label: 'Net Wt', value: '300g', c1: '#3b82f6', c2: '#06b6d4', d: '.6s' },
                 { label: 'Origin', value: 'Andhra Pradesh', c1: '#f97316', c2: '#eab308', d: '.7s' },
                 { label: 'Serves', value: '~60', c1: '#22c55e', c2: '#10b981', d: '.8s' },
-                { label: 'Rating', value: '4.8 ★', c1: '#eab308', c2: '#f97316', d: '.9s' },
+                { label: 'Preservatives', value: 'None', c1: '#eab308', c2: '#f97316', d: '.9s' },
               ].map((s, i) => (
                 <div key={i} className="ar-stat" style={{ '--d': s.d }}>
                   <div style={{ fontSize: 9, letterSpacing: 2.5, color: '#3a5a7a', textTransform: 'uppercase', marginBottom: 6, fontWeight: 600 }}>

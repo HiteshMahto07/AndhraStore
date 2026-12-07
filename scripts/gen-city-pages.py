@@ -39,11 +39,6 @@ const whatsappIcon = (
   </svg>
 );
 
-const STARS = [1,2,3,4,5].map(s => (
-  <svg key={s} className="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-  </svg>
-));
 
 export async function getStaticProps() { return { props: {} }; }
 """
@@ -73,10 +68,6 @@ def build(c):
         for w in c['why']
     )
 
-    rev_items = '\n'.join(
-        "              { name: " + r(rv[0]) + ", loc: " + r(rv[1]) + ", text: " + r(rv[2]) + " },"
-        for rv in c['reviews']
-    )
 
     areas_js = '[' + ', '.join(r(a) for a in c['areas']) + ']'
 
@@ -116,7 +107,6 @@ const localBusinessSchema = {{
   ],
   openingHours: "Mo-Su 10:00-22:00",
   priceRange: "₹₹",
-  aggregateRating: {{ "@type": "AggregateRating", ratingValue: "4.9", bestRating: "5", worstRating: "1", reviewCount: "500" }},
 }};
 
 const breadcrumbSchema = {{
@@ -237,24 +227,6 @@ export default function {fn}() {{
         </div>
       </section>
 
-      <section className="section-pad bg-cream" aria-labelledby="reviews-heading">
-        <div className="container-main">
-          <SectionHeading label="Customer Reviews" title={r(f"What {city} Customers Say")} id="reviews-heading" />
-          <div className="grid sm:grid-cols-3 gap-4">
-            {{[
-{rev_items}
-            ].map((t) => (
-              <div key={{t.name}} className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
-                <div className="flex gap-0.5 mb-3">{{STARS}}</div>
-                <p className="text-sm text-gray-600 leading-relaxed mb-3">&ldquo;{{t.text}}&rdquo;</p>
-                <p className="text-sm font-semibold text-gray-800">{{t.name}}</p>
-                <p className="text-[11px] text-gray-400">{{t.loc}}</p>
-              </div>
-            ))}}
-          </div>
-        </div>
-      </section>
-
       <section className="section-pad bg-white" aria-labelledby="faq-heading">
         <div className="container-main max-w-2xl">
           <SectionHeading label="FAQs" title="Frequently Asked Questions" id="faq-heading" />
@@ -304,11 +276,6 @@ CITIES = [
       ('Gongura You Cannot Find Locally','Gongura sorrel leaf pickle is almost impossible to find in Gujarat. If you have had it before and missed it, this is where to order.'),
       ('Small Batch Made','We make in small batches every week. Not factory-produced. Each jar is packed and dispatched fresh.'),
     ],
-    'reviews':[
-      ('Priya R.','Adajan, Surat','Ordered mango and garlic pickle. Reached Surat the next day, which I was not expecting. The garlic pickle is very strong exactly how I like it. Have already reordered.'),
-      ('Vijay N.','Varachha, Surat','We are from Andhra, living in Surat for 8 years. Finally found something that actually tastes like home. The gongura pachadi brought back a lot of memories. Good packaging too.'),
-      ('Hemangi P.','Vesu, Surat','Tried the mango pickle on a friend recommendation. Honestly better than what I have bought from local shops here. The sourness is right and it is not overpowered by salt.'),
-    ],
     'areaServed':['Surat','Navsari','Bardoli'],
   },
   {
@@ -333,11 +300,6 @@ CITIES = [
       ('No Preservatives','Cold-pressed groundnut oil, Guntur red chillies, rock salt. Nothing else. Shelf life comes from the oil and salt, not from additives.'),
       ('Andhra Diaspora Favourite','A large number of our Pune customers are Andhra or Telangana families settled in the city. They know what real avakaya should taste like — and they keep coming back.'),
       ('Secure Packaging','Jars are bubble-wrapped individually and packed in sturdy boxes. We have had very few breakages in transit over hundreds of Pune orders.'),
-    ],
-    'reviews':[
-      ('Suresh K.','Baner, Pune','I am from Vijayawada, living in Pune for 6 years. The avakaya from Andhra Store is the closest I have found to what my mother makes at home. Ordered twice already.'),
-      ('Deepa M.','Kothrud, Pune','The chicken pickle is really good. Strong flavour, proper Andhra spice level. Arrived in 2 days and the jar was well packed. Will order more for gifting.'),
-      ('Rohit S.','Hinjewadi, Pune','Tried gongura and mango pickle together. Both excellent. The gongura sourness is exactly right not too sharp, not mild. Difficult to find this quality in Pune shops.'),
     ],
     'areaServed':['Pune','Pimpri-Chinchwad','Lonavala'],
   },
@@ -364,11 +326,6 @@ CITIES = [
       ('No Preservatives','Cold-pressed oil, Guntur chillies, fenugreek, mustard — the original ingredients. No artificial preservatives or colour.'),
       ('Good for Gifting','A jar of Mango Avakaya or Gongura makes a genuinely useful gift for anyone from the South settled in Ahmedabad. We pack securely for courier.'),
     ],
-    'reviews':[
-      ('Ankit P.','Satellite, Ahmedabad','My wife is from Andhra and she has been missing good avakaya since we moved here 4 years ago. This is genuinely the best she has had outside Andhra. Very happy with the order.'),
-      ('Kavitha R.','Bopal, Ahmedabad','Ordered gongura and lemon pickle. The gongura especially is excellent the sour-spicy balance is exactly right. Arrived well packed in 2 days. Will reorder.'),
-      ('Manish D.','Navrangpura, Ahmedabad','Bought as a gift for a colleague from Andhra. He said it was very close to home taste. Good quality, secure packaging, delivered on time.'),
-    ],
     'areaServed':['Ahmedabad','Gandhinagar','Anand'],
   },
   {
@@ -393,11 +350,6 @@ CITIES = [
       ('Guntur Chilli Only','We use actual Guntur red chillies in all our pickles. The heat is different. Anyone from Andhra will notice the difference immediately.'),
       ('No Preservatives','Traditionally, Andhra pickles are preserved by salt and oil alone. That is how we make them. No sodium benzoate, no citric acid, no added colour.'),
       ('Ships to All of Hyderabad','We deliver to all areas across Hyderabad and Secunderabad via our courier network, 3–7 days from Daman.'),
-    ],
-    'reviews':[
-      ('Lakshmi T.','Banjara Hills, Hyderabad','I moved back to Hyderabad from Daman and have been ordering avakaya from Andhra Store ever since. It tastes exactly like the pickles we used to buy there. Really good quality.'),
-      ('Ravi K.','Madhapur, Hyderabad','The gongura pachadi is excellent. The sourness level is correct not overpowered by chilli, proper balance. My mother in law from Kakinada approved it, which is the real test.'),
-      ('Sravani P.','Kondapur, Hyderabad','Ordered chicken pickle and mango avakaya. Both arrived well packed in 4 days. The chicken pickle is properly cooked and spiced not the oily mess you get from random online sellers.'),
     ],
     'areaServed':['Hyderabad','Secunderabad','Cyberabad'],
   },
@@ -424,11 +376,6 @@ CITIES = [
       ('Popular with Telugu Families','A large share of our Bangalore customers are Telugu-speaking families settled in the tech corridor. They know exactly what they are ordering and why.'),
       ('Secure Packing','Each jar is bubble-wrapped and boxed. We ship regularly to Bangalore and have refined the packing to handle the distance.'),
     ],
-    'reviews':[
-      ('Kiran B.','Koramangala, Bangalore','I have been ordering from Andhra Store for 8 months. The avakaya is consistently good same taste every time. That is rare for handmade products. Fast delivery too.'),
-      ('Ananya R.','Indiranagar, Bangalore','The gongura pachadi is the reason I keep coming back. I have tried several brands online and none of them get the sourness right the way this one does. Worth every rupee.'),
-      ('Shiva K.','Electronic City, Bangalore','Ordered chicken and prawns pickle. Both very good. The prawns pickle is properly made, not the thin oily version most sellers pass off. Arrived in 5 days, well packed.'),
-    ],
     'areaServed':['Bangalore','Bengaluru','Mysuru'],
   },
   {
@@ -453,11 +400,6 @@ CITIES = [
       ('No Preservatives','Cold-pressed oil and natural spices do the preservation. No sodium benzoate, no added colour, nothing artificial.'),
       ('Popular with South Indian Expats','Delhi has a sizeable Telugu-speaking community in government, business and the tech sector. Many of our Delhi orders come from people who grew up eating proper avakaya and gongura.'),
       ('Secure Long-Distance Packing','1,400 km is a long way. We double-wrap each jar in bubble wrap and use rigid boxes specifically for long-distance orders.'),
-    ],
-    'reviews':[
-      ('Padma V.','South Delhi','I am from Guntur, posted in Delhi for work. Ordering from Andhra Store every month. The avakaya is the real thing — not some Gujarati or Punjabi version adjusted to be mild. Worth it completely.'),
-      ('Arun M.','Noida','Tried the gongura pachadi for the first time — brilliant. I had eaten it at a friend place in Hyderabad but never knew where to order online. This is exactly what I was looking for. Fast delivery too.'),
-      ('Sneha T.','Gurgaon','Ordered a combination — mango, chicken, and ginger pickle. All three arrived well packed, nothing leaked. Ginger pickle is very different from what I expected, in a good way. Will order again.'),
     ],
     'areaServed':['Delhi','Noida','Gurgaon','Faridabad'],
   },

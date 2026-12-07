@@ -9,7 +9,6 @@ import Head from 'next/head';
 import PickleData from '@/data/pickles.json';
 import {
   SITE_URL,
-  PRODUCT_RATINGS,
   PRODUCT_SEO_NAMES,
   PRODUCT_SEO_DESCS,
   PRODUCT_SHORT_DESCS,
@@ -24,7 +23,6 @@ import {
 } from '@/lib/seo';
 import { useCart } from '@/context/CartContext';
 import { buildProductSchema, buildBreadcrumbSchema, buildFaqSchema, buildSpeakableSchema } from '@/lib/schema';
-import { PRODUCT_REVIEWS } from '@/lib/reviews';
 import { hasPouch, packagingPrice, packagingImages, PACKAGING_LABELS } from '@/lib/packaging';
 import { pushViewItem } from '@/lib/analytics';
 
@@ -122,20 +120,6 @@ const processSteps = [
   { icon: '🫙', label: 'Spiced'    },
   { icon: '⏳', label: 'Cured'     },
   { icon: '📦', label: 'Packed'    },
-];
-
-const reviews = [
-  { name: 'Priya S.',  initial: 'P', color: 'bg-olive-600',  stars: 5, time: '2 days ago',   text: '"Absolutely love the aroma! Reminds me of my grandmother\'s cooking. The texture is perfect."',           helpful: 12 },
-  { name: 'Rahul M.',  initial: 'R', color: 'bg-brand-500',  stars: 5, time: '1 week ago',   text: '"Genuine homemade taste. You can taste the difference compared to store-bought pickles. Highly recommended."', helpful: 8  },
-  { name: 'Anita D.',  initial: 'A', color: 'bg-yellow-600', stars: 4, time: '2 weeks ago',  text: '"Packaging was great, and delivery was fast. The pickle is a bit spicy but worth it for the quality."',  helpful: 5  },
-];
-
-const ratingBreakdown = [
-  { stars: 5, pct: 80 },
-  { stars: 4, pct: 15 },
-  { stars: 3, pct:  2 },
-  { stars: 2, pct:  2 },
-  { stars: 1, pct:  1 },
 ];
 
 // Build full product lookup from JSON for cross-sell cards
@@ -243,7 +227,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
   const attrs           = PRODUCT_ATTRIBUTES[type] || {};
   const crossSellTypes  = PRODUCT_CROSS_SELLS[type] || [];
   const crossSellItems  = crossSellTypes.map(t => ALL_PRODUCTS_MAP[t]).filter(Boolean);
-  const productRating   = PRODUCT_RATINGS[type] || { rating: 4.5, count: 100 };
   const sku             = PRODUCT_SKUS[type] || `AS-${type.toUpperCase()}`;
   const slug            = TYPE_TO_SLUG[type];
   const pageUrl         = `${SITE_URL}/pickles/${slug}`;
@@ -261,7 +244,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
     additionalType: 'https://schema.org/FoodProduct',
     name:           seoName,
     description:    PRODUCT_SEO_DESCS[type] || pickle.desc,
-    rating:         productRating,
     additionalProp: [
       { "@type": "PropertyValue", name: "Spice Level",  value: spice.label     },
       { "@type": "PropertyValue", name: "Net Weight",   value: attrs.netWeight },
@@ -269,7 +251,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
       { "@type": "PropertyValue", name: "Oil Type",     value: attrs.oilType   },
     ],
     sku,
-    reviews: PRODUCT_REVIEWS[type] || [],
     packaging: initialPackaging,
   });
   const speakableSchema = buildSpeakableSchema(seoName, pageUrl);
@@ -445,14 +426,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
                 {localName && (
                   <p className="text-xs text-gray-400 font-medium italic mb-2">{localName}</p>
                 )}
-                <div className="flex items-center gap-1.5">
-                  <svg className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                  </svg>
-                  <span className="text-sm font-semibold text-gray-700">{productRating.rating}</span>
-                  <span className="text-xs text-gray-400">|</span>
-                  <span className="text-xs text-gray-500">{productRating.count} Reviews</span>
-                </div>
               </div>
 
               {/* Price */}
@@ -724,7 +697,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-4">
               {crossSellItems.map((p) => {
-                const pRating   = PRODUCT_RATINGS[p.type] || { rating: 4.5 };
                 const origPrice = Math.round(p.amount * 1.2);
                 return (
                   <Link key={p.type} href={`/pickles/${TYPE_TO_SLUG[p.type]}`}
@@ -741,12 +713,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
                         width={300} height={300} />
                     </div>
                     <div className="p-3">
-                      <div className="flex items-center gap-1 mb-1">
-                        <svg className="w-3 h-3 text-yellow-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                        </svg>
-                        <span className="text-xs font-semibold text-gray-700">{pRating.rating}</span>
-                      </div>
                       <h4 className="text-xs font-bold text-gray-800 truncate">{PRODUCT_SEO_NAMES[p.type] || p.name}</h4>
                       <p className="text-[10px] text-gray-400 mt-0.5">250g</p>
                       <div className="flex items-baseline justify-between mt-1.5">
@@ -761,75 +727,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
           </div>
         </section>
       )}
-
-      {/* ═══ CUSTOMER REVIEWS ═══ */}
-      <section className="bg-gray-50 border-t border-gray-100" aria-labelledby="reviews-heading">
-        <div className="container-main py-8 md:py-10">
-          <h2 id="reviews-heading" className="text-xl sm:text-2xl font-heading text-gray-900 italic mb-6">Customer Reviews</h2>
-          <div className="grid lg:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl border border-gray-100 p-6">
-              <div className="flex items-baseline gap-3 mb-1">
-                <span className="text-4xl font-extrabold text-gray-900">{productRating.rating}</span>
-                <div>
-                  <div className="flex gap-0.5 mb-0.5" aria-label={`${productRating.rating} out of 5 stars`}>
-                    {[1,2,3,4,5].map(s => (
-                      <svg key={s} className={`w-4 h-4 ${s <= Math.floor(productRating.rating) ? 'text-yellow-400' : 'text-yellow-200'}`} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <p className="text-xs text-gray-500">Based on {productRating.count} reviews</p>
-                </div>
-              </div>
-              <div className="space-y-2 mt-5">
-                {ratingBreakdown.map((r) => (
-                  <div key={r.stars} className="flex items-center gap-2">
-                    <span className="text-xs text-gray-500 w-4">{r.stars}★</span>
-                    <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-olive-500 rounded-full" style={{ width: `${r.pct}%` }} />
-                    </div>
-                    <span className="text-xs text-gray-500 w-8 text-right">{r.pct}%</span>
-                  </div>
-                ))}
-              </div>
-              <button className="w-full mt-6 py-3 border-2 border-gray-200 rounded-xl text-sm font-bold text-gray-700 hover:bg-gray-50 transition-colors">
-                Write a Review
-              </button>
-            </div>
-            <div className="lg:col-span-2 space-y-4">
-              {reviews.map((r, i) => (
-                <article key={i} className="bg-white rounded-2xl border border-gray-100 p-5">
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-9 h-9 rounded-full ${r.color} text-white text-sm font-bold flex items-center justify-center`} aria-hidden="true">{r.initial}</div>
-                      <div>
-                        <h4 className="text-sm font-bold text-gray-800">{r.name}</h4>
-                        <div className="flex items-center gap-1.5">
-                          <div className="flex gap-0.5" aria-label={`${r.stars} stars`}>
-                            {[1,2,3,4,5].map(s => (
-                              <svg key={s} className={`w-3 h-3 ${s <= r.stars ? 'text-yellow-400' : 'text-gray-200'}`} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                              </svg>
-                            ))}
-                          </div>
-                          <span className="text-[10px] text-gray-400">{r.time}</span>
-                        </div>
-                      </div>
-                    </div>
-                    <span className="flex items-center gap-1 text-[10px] font-semibold text-green-600">
-                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      Verified Buyer
-                    </span>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">{r.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       <Footer />
       {showAR && <ARView pickle={pickle} onClose={() => setShowAR(false)} />}
