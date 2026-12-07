@@ -1,31 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { X } from 'lucide-react';
+import { PRODUCT_SPICE_LEVELS, PRODUCT_ATTRIBUTES } from '../lib/seo';
 
-/* ─── Dummy data maps ────────────────────────────────────────────── */
-const nutritionData = {
-  Chicken: { calories: 185, carbs: 2.1, protein: 18.5, fat: 11.2, fiber: 0.3 },
-  Meat:    { calories: 210, carbs: 1.8, protein: 20.1, fat: 13.5, fiber: 0.2 },
-  Prawns:  { calories: 165, carbs: 2.5, protein: 16.8, fat: 9.8,  fiber: 0.4 },
-  Ginger:  { calories: 142, carbs: 8.4, protein: 3.2,  fat: 10.1, fiber: 2.8 },
-  Mango:   { calories: 148, carbs: 12.5,protein: 2.1,  fat: 9.8,  fiber: 3.2 },
-  Fish:    { calories: 178, carbs: 1.9, protein: 17.2, fat: 11.5, fiber: 0.2 },
-  Garlic:  { calories: 152, carbs: 9.1, protein: 3.8,  fat: 10.5, fiber: 2.1 },
-  RedChilli:{ calories: 138, carbs: 7.8, protein: 2.9, fat: 10.2, fiber: 3.5 },
-  Gongura: { calories: 135, carbs: 6.2, protein: 3.5,  fat: 10.8, fiber: 2.9 },
-  Tomato:  { calories: 140, carbs: 10.2,protein: 2.4,  fat: 9.5,  fiber: 2.6 },
-  Lemon:   { calories: 132, carbs: 8.8, protein: 1.9,  fat: 9.2,  fiber: 2.4 },
-  Amla:    { calories: 128, carbs: 11.5,protein: 2.2,  fat: 8.1,  fiber: 3.8 },
-  Curry:   { calories: 130, carbs: 7.5, protein: 3.1,  fat: 9.8,  fiber: 3.2 },
-  GreenChilli:{ calories: 136, carbs: 8.2,protein: 2.6, fat: 9.9,  fiber: 3.0 },
-};
-const spiceLevels = {
-  Chicken:3, Meat:3, Prawns:3, Ginger:4, Mango:4, Fish:3,
-  Garlic:4, RedChilli:5, Gongura:4, Tomato:3, Lemon:3,
-  Amla:2, Curry:3, GreenChilli:5,
-};
+/* ─── Static copy ─────────────────────────────────────────────────── */
 const featuresList = [
-  'No preservatives','Gluten free','Small batch',
+  'No preservatives','Small batch',
   'Cold-pressed oil','Andhra recipe','Hand-pounded spices',
 ];
 
@@ -72,9 +52,6 @@ const STYLES = `
 }
 @keyframes ar-gridPan{
   0%{background-position:0 0}100%{background-position:40px 40px}
-}
-@keyframes ar-ring{
-  0%{stroke-dashoffset:var(--circum)}100%{stroke-dashoffset:var(--offset)}
 }
 
 /* ── grid background ── */
@@ -154,37 +131,14 @@ const STYLES = `
 }
 `;
 
-/* ─── Animated Number Counter ────────────────────────────────────── */
-function AnimNum({ value, suffix = '', delay = 0 }) {
-  const [display, setDisplay] = useState(0);
-  useEffect(() => {
-    const t = setTimeout(() => {
-      const dur = 1200;
-      const start = performance.now();
-      const tick = (now) => {
-        const p = Math.min((now - start) / dur, 1);
-        const ease = 1 - Math.pow(1 - p, 3);
-        setDisplay(+(ease * value).toFixed(1));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, delay);
-    return () => clearTimeout(t);
-  }, [value, delay]);
-  return <>{display}{suffix}</>;
-}
-
 /* ─── Main Component ─────────────────────────────────────────────── */
 export default function ARView({ pickle, onClose }) {
   const [phase, setPhase] = useState('boot');     // boot → scan → reveal
   const [scanY, setScanY] = useState(0);
   const overlayRef = useRef(null);
 
-  const nutrition = nutritionData[pickle.type] || nutritionData.Mango;
-  const spice     = spiceLevels[pickle.type] || 3;
-  const freshness = 86 + Math.floor(Math.random() * 10);
-  const circumference = 2 * Math.PI * 42;
-  const dashOffset = circumference - (freshness / 100) * circumference;
+  const spice = PRODUCT_SPICE_LEVELS[pickle.type] || { label: 'Medium', num: 2 };
+  const attrs = PRODUCT_ATTRIBUTES[pickle.type] || {};
 
   /* Lock scroll */
   useEffect(() => {
@@ -368,36 +322,6 @@ export default function ARView({ pickle, onClose }) {
                   </div>
                 </div>
 
-                {/* Nutrition */}
-                <div className="ar-panel" style={{ padding: 20 }}>
-                  <div className="ar-scan-sweep" />
-                  <div className="ar-label">Nutrition /100g</div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    {[
-                      { k: 'Calories', v: nutrition.calories, s: ' kcal', c: '#f97316', max: 300 },
-                      { k: 'Carbs',    v: nutrition.carbs,    s: 'g',     c: '#eab308', max: 30 },
-                      { k: 'Protein',  v: nutrition.protein,  s: 'g',     c: '#22c55e', max: 30 },
-                      { k: 'Fat',      v: nutrition.fat,      s: 'g',     c: '#ef4444', max: 20 },
-                      { k: 'Fiber',    v: nutrition.fiber,    s: 'g',     c: '#3b82f6', max: 10 },
-                    ].map((n, i) => (
-                      <div key={i} style={{ animation: 'ar-fadeSlideUp .4s ease both', animationDelay: `${0.6 + i * 0.1}s` }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                          <span style={{ fontSize: 11, color: '#4a6a8a' }}>{n.k}</span>
-                          <span style={{ fontSize: 12, color: n.c, fontWeight: 700 }}>
-                            <AnimNum value={n.v} suffix={n.s} delay={600 + i * 100} />
-                          </span>
-                        </div>
-                        <div style={{ height: 4, borderRadius: 2, background: 'rgba(255,255,255,.04)' }}>
-                          <div className="ar-spice-bar" style={{
-                            '--fill': `${Math.min((n.v / n.max) * 100, 100)}%`,
-                            background: `linear-gradient(90deg,${n.c}80,${n.c})`,
-                            animationDelay: `${0.8 + i * 0.1}s`,
-                          }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
 
               {/* ─ CENTER: Product ─ */}
@@ -444,66 +368,26 @@ export default function ARView({ pickle, onClose }) {
                 <div className="ar-panel" style={{ marginTop: 24, padding: '16px 24px', width: '100%', maxWidth: 320 }}>
                   <div className="ar-label">Spice Index</div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    {[1, 2, 3, 4, 5].map(s => (
+                    {[1, 2, 3, 4].map(s => (
                       <div key={s} style={{
                         flex: 1, height: 8, borderRadius: 4,
-                        background: s <= spice
-                          ? s <= 2 ? '#22c55e' : s <= 3 ? '#eab308' : '#ef4444'
+                        background: s <= spice.num
+                          ? s <= 1 ? '#22c55e' : s <= 2 ? '#eab308' : '#ef4444'
                           : 'rgba(255,255,255,.04)',
-                        boxShadow: s <= spice ? `0 0 8px ${s <= 2 ? '#22c55e' : s <= 3 ? '#eab308' : '#ef4444'}40` : 'none',
+                        boxShadow: s <= spice.num ? `0 0 8px ${s <= 1 ? '#22c55e' : s <= 2 ? '#eab308' : '#ef4444'}40` : 'none',
                         transition: 'all .4s',
                         transitionDelay: `${s * 0.1}s`,
                       }} />
                     ))}
                     <span style={{ fontSize: 11, color: '#8899aa', marginLeft: 8, fontWeight: 600, whiteSpace: 'nowrap' }}>
-                      {spice}/5 {spice >= 4 ? '🔥 HOT' : spice >= 3 ? '🌶️ MEDIUM' : '🌿 MILD'}
+                      {spice.num >= 4 ? '🔥' : '🌶️'} {spice.label.toUpperCase()}
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* ─ RIGHT: Freshness + Features ─ */}
+              {/* ─ RIGHT: Features ─ */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16, animation: 'ar-fadeSlideRight .6s ease .2s both' }}>
-                {/* Freshness */}
-                <div className="ar-panel" style={{ padding: 20, textAlign: 'center' }}>
-                  <div className="ar-scan-sweep" />
-                  <div className="ar-label" style={{ justifyContent: 'center' }}>Freshness</div>
-                  <svg width="100" height="100" viewBox="0 0 100 100" style={{ margin: '0 auto 12px', display: 'block' }}>
-                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.04)" strokeWidth="5" />
-                    <circle cx="50" cy="50" r="42" fill="none" stroke="url(#freshGrad)" strokeWidth="5"
-                      strokeLinecap="round"
-                      style={{
-                        '--circum': circumference, '--offset': dashOffset,
-                        strokeDasharray: circumference,
-                        strokeDashoffset: circumference,
-                        animation: 'ar-ring 2s ease 1s forwards',
-                        transform: 'rotate(-90deg)', transformOrigin: '50% 50%',
-                      }}
-                    />
-                    <defs>
-                      <linearGradient id="freshGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#f97316" />
-                        <stop offset="100%" stopColor="#22c55e" />
-                      </linearGradient>
-                    </defs>
-                    <text x="50" y="50" textAnchor="middle" dominantBaseline="middle"
-                      style={{ fontSize: 22, fontWeight: 800, fill: '#f97316', fontFamily: 'inherit' }}>
-                      {freshness}%
-                    </text>
-                  </svg>
-                  <div style={{ fontSize: 10, color: '#3a5a7a', lineHeight: 2 }}>
-                    {[
-                      ['Mfg date', 'Jan 2025', '#6a8aaa'],
-                      ['Best before', 'Jan 2027', '#6a8aaa'],
-                      ['Shelf life', '24 months', '#00e5ff'],
-                    ].map(([k, v, c], i) => (
-                      <div key={i} style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span>{k}</span><span style={{ color: c, fontWeight: 600 }}>{v}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
                 {/* Features */}
                 <div className="ar-panel" style={{ padding: 20 }}>
                   <div className="ar-scan-sweep" />
@@ -527,9 +411,9 @@ export default function ARView({ pickle, onClose }) {
             {/* ── Bottom stat cards ── */}
             <div className="ar-bottom-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14, marginBottom: 20 }}>
               {[
-                { label: 'Net Wt', value: '300g', c1: '#3b82f6', c2: '#06b6d4', d: '.6s' },
-                { label: 'Origin', value: 'Andhra Pradesh', c1: '#f97316', c2: '#eab308', d: '.7s' },
-                { label: 'Serves', value: '~60', c1: '#22c55e', c2: '#10b981', d: '.8s' },
+                { label: 'Net Wt', value: attrs.netWeight || '250g', c1: '#3b82f6', c2: '#06b6d4', d: '.6s' },
+                { label: 'Recipe From', value: attrs.origin || 'East Godavari', c1: '#f97316', c2: '#eab308', d: '.7s' },
+                { label: 'Shelf Life', value: attrs.shelfLife || '12 months', c1: '#22c55e', c2: '#10b981', d: '.8s' },
                 { label: 'Preservatives', value: 'None', c1: '#eab308', c2: '#f97316', d: '.9s' },
               ].map((s, i) => (
                 <div key={i} className="ar-stat" style={{ '--d': s.d }}>
@@ -549,7 +433,7 @@ export default function ARView({ pickle, onClose }) {
               color: '#1a2a4a', textTransform: 'uppercase', paddingTop: 8,
               animation: 'ar-fadeSlideUp .5s ease 1s both',
             }}>
-              Andhra Store AR · v2.0 · Product Verified ✓
+              Andhra Store AR · v2.0
             </div>
           </div>
         )}
