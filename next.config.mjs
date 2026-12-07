@@ -20,6 +20,8 @@ const nextConfig = {
         // Meta Commerce Manager product feed — public URL stays outside /api/
         // (robots.txt disallows /api/). Handler: pages/api/meta-catalog.js
         { source: '/meta-catalog.xml', destination: '/api/meta-catalog' },
+        // Google Merchant Center product feed. Handler: pages/api/google-merchant.js
+        { source: '/google-merchant.xml', destination: '/api/google-merchant' },
       ],
     };
   },
