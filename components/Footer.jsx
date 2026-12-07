@@ -15,6 +15,7 @@ const companyLinks = [
   { label: 'Shipping Policy', href: '/shipping-policy' },
   { label: 'Return & Refund Policy', href: '/return-policy' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
   { label: 'Contact', href: '/contact' },
 ];
 
