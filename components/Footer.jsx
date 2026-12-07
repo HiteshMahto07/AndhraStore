@@ -12,6 +12,7 @@ const shopLinks = [
 
 const companyLinks = [
   { label: 'About Us', href: '/about' },
+  { label: 'Customer Reviews', href: '/reviews' },
   { label: 'Shipping Policy', href: '/shipping-policy' },
   { label: 'Return & Refund Policy', href: '/return-policy' },
   { label: 'Privacy Policy', href: '/privacy-policy' },

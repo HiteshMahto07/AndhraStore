@@ -34,3 +34,18 @@ Until step 5 is done, checkout works exactly as before. Orders just aren't saved
 - The `orders` table has Row Level Security on with no policies, so only the server key can read or write it.
 - Session cookie: HttpOnly, Secure, SameSite=Strict, 30 days. Changing `ADMIN_PASSWORD` logs everyone out.
 - `/admin` is `noindex`, blocked in robots.txt, excluded from the sitemap, and doesn't load GTM (no GA4/Meta/Clarity hits from staff).
+
+## Customer reviews (`/reviews` and `/admin/reviews`)
+
+Uses the same Supabase project and the same three environment variables. Extra one-time step:
+
+1. Supabase → SQL Editor → New query → paste `supabase/reviews.sql` → Run.
+
+How it works:
+
+- Customers submit a rating and review on `/reviews`. It is saved as **Waiting** and is not shown anywhere yet.
+- On `/admin/reviews`, **Approve** puts it on the public page within seconds; **Take down** / **Reject** hides it; rejected reviews can be deleted.
+- If the customer gives the phone number they ordered with and it matches a COD or paid order, the review shows an "Ordered from us" badge. The phone number is never shown publicly.
+- Approve honest reviews, including bad ones. Rejecting reviews only because they're negative goes against Google's review policies.
+- No star-rating structured data is added. Google doesn't show stars for a business's reviews of itself. Product-page ratings can come later, once products have enough real reviews.
+- Until the table exists, `/reviews` shows "No reviews yet" and every submission fails with an error, so run the SQL before sharing the page.

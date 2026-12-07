@@ -8,6 +8,7 @@
 
 import { useState } from 'react';
 import Head from 'next/head';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { isAdminRequest, isAdminConfigured } from '@/lib/adminAuth';
 import { listOrders, isOrdersDbConfigured, ordersDbKeyProblem, ordersDbProjectRef } from '@/lib/orders';
@@ -179,6 +180,7 @@ export default function AdminOrders({ orders = [], limit, setupError, loadError,
             <h1 className="text-xl font-bold text-gray-900">Orders</h1>
             {!setupError && (
               <div className="flex gap-2">
+                <Link href="/admin/reviews" className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-100">Reviews</Link>
                 <button onClick={() => router.replace(router.asPath)} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-100">Refresh</button>
                 <button onClick={logout} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-100">Log out</button>
               </div>
