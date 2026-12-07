@@ -39,7 +39,7 @@ const faqSchema = buildFaqSchema([
   { q: 'What are Andhra pickles?', a: 'Andhra pickles, called pachadi in Telugu, are traditional South Indian pickles made with regional spices, cold-pressed oils, and authentic family recipes from Andhra Pradesh, distinct from mass-produced, vinegar-based pickles.' },
   { q: 'Do Andhra Store pickles contain preservatives?', a: 'No. All Andhra Store pickles, podi, snacks and sweets are made without artificial preservatives, colors, or flavor enhancers; cold-pressed oil and traditional spicing are used as natural preservation methods.' },
   { q: 'Is Cash on Delivery available, and what are the delivery charges?', a: 'Yes. We ship pan-India: orders are dispatched in 1–2 days and delivered in 3–7 days. Delivery is free on orders of ₹999 and above, ₹60 for ₹500 to ₹998, and ₹100 under ₹500. Cash on Delivery is available with an additional ₹99 COD charge.' },
-  { q: 'What is the return policy for Andhra Store pickles?', a: 'As food products, pickles are not returnable for a change of mind, but we offer a replacement or refund within 7 days of delivery for damaged, wrong, or missing items.' },
+  { q: 'What is the return policy for Andhra Store pickles?', a: 'Pickles are food, so they cannot be returned. If your order arrives damaged, wrong or with an item missing, contact us within 24 hours of delivery with photos or a video and we will refund you in full.' },
   { q: 'Where is Andhra Store based?', a: 'Andhra Store was founded in 2023 by a family from Rajahmundry, East Godavari, and now operates from Daman, shipping pickles, podi, snacks and sweets pan-India.' },
 ]);
 
