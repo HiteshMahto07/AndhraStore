@@ -53,7 +53,7 @@ const SPICE_COLORS = { 'extra-hot': 'text-red-600', 'hot': 'text-orange-500', 'm
 
 const pageTitle = "Veg Andhra Pickles Online — Mango Avakaya, Gongura & 10 More | Andhra Store";
 const minPrice  = Math.min(...vegCards.map((p) => p.price));
-const pageDesc  = `Shop 12 authentic Andhra vegetarian pickles — Mango Avakaya, Gongura, Tamarind, Karela & more. Handcrafted with no preservatives. 250g from ₹${minPrice}. Ships pan-India.`;
+const pageDesc  = `Shop 12 authentic Andhra vegetarian pickles — Mango Avakaya, Gongura, Tamarind, Karela & more. Handcrafted with no artificial preservatives. 250g from ₹${minPrice}. Ships pan-India.`;
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -78,7 +78,7 @@ const itemListSchema = {
   "@context":    "https://schema.org",
   "@type":       "ItemList",
   name:          "Andhra Store — Vegetarian Pickle Collection",
-  description:   "All 12 authentic handcrafted Andhra vegetarian pickles. No preservatives, cold-pressed oils, traditional recipes.",
+  description:   "All 12 authentic handcrafted Andhra vegetarian pickles. No artificial preservatives, cold-pressed oils, traditional recipes.",
   url:           `${SITE_URL}/pickles/veg`,
   numberOfItems: vegProducts.length,
   itemListElement: vegProducts.map((p, i) => ({
@@ -162,7 +162,7 @@ export default function VegPicklesPage() {
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <h1 className="text-3xl sm:text-4xl font-heading text-gray-900">Veg Andhra Pickles</h1>
-              <p className="text-sm text-gray-500 mt-1.5 max-w-lg">12 authentic vegetarian varieties — Avakaya, Gongura, Tamarind, Karela & more. All handcrafted with no preservatives.</p>
+              <p className="text-sm text-gray-500 mt-1.5 max-w-lg">12 authentic vegetarian varieties — Avakaya, Gongura, Tamarind, Karela & more. All handcrafted with no artificial preservatives.</p>
             </div>
             <div className="relative">
               <label htmlFor="sort-veg" className="sr-only">Sort products</label>

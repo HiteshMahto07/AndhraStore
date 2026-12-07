@@ -5,8 +5,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SITE_URL } from '@/lib/seo';
 
-const pageTitle = "About Andhra Store — Authentic Handmade Andhra Pickles from East Godavari";
-const pageDesc = "Andhra Store handcrafts authentic Andhra pickles in East Godavari using Guntur chillies, cold-pressed oils, and zero preservatives. Discover our 14-variety pickle range.";
+const pageTitle = "About Andhra Store — Handmade Andhra Pickles from East Godavari Family Recipes";
+const pageDesc = "Andhra Store makes Andhra pickles in Daman from East Godavari family recipes, with Guntur chillies, cold-pressed oils and no artificial preservatives. See our 14 pickles.";
 
 const aboutSchema = {
   "@context": "https://schema.org",
@@ -66,7 +66,7 @@ export default function AboutPage() {
             <div className="rounded-xl overflow-hidden shadow-sm border border-gray-100">
               <Image
                 src="/pickle17.jpeg"
-                alt="Our journey — traditional Andhra pickle making process in East Godavari"
+                alt="Our journey: traditional Andhra pickle making"
                 width={600}
                 height={400}
                 className="w-full h-56 sm:h-72 lg:h-[360px] object-cover"
@@ -74,10 +74,10 @@ export default function AboutPage() {
             </div>
             <div>
               <p className="badge-orange mb-2">How It Began</p>
-              <h2 id="story-heading" className="text-2xl sm:text-3xl font-heading text-gray-900 mb-4">From East Godavari to Your Home</h2>
+              <h2 id="story-heading" className="text-2xl sm:text-3xl font-heading text-gray-900 mb-4">From East Godavari Recipes to Your Home</h2>
               <div className="space-y-3 text-sm text-gray-500 leading-relaxed">
                 <p>My love for pickles led me to East Godavari, Andhra Pradesh, where non-vegetarian pickle is part of every daily meal. The region has a centuries-old tradition of pickling using native spices, cold-pressed sesame oil, and sun-drying techniques passed down through generations.</p>
-                <p>I tasted the delicious non-veg pickle with rice, and the flavor became stuck in my taste buds. That&apos;s when the idea was born — to bring these authentic recipes to your dining table. We work directly with small-scale artisans from East Godavari who have been making these pickles for decades, ensuring each jar captures the true spirit of Andhra cuisine.</p>
+                <p>I tasted the delicious non-veg pickle with rice, and the flavor became stuck in my taste buds. That&apos;s when the idea was born — to bring these authentic recipes to your dining table. We make every jar in Daman, following East Godavari family recipes and using ingredients from Andhra.</p>
                 <p>Today, Andhra Store ships to every corner of India, carrying with it the warmth of a grandmother&apos;s kitchen and the pride of a centuries-old culinary heritage.</p>
               </div>
             </div>
@@ -88,7 +88,7 @@ export default function AboutPage() {
               <p className="badge-orange mb-2">Our Mission</p>
               <h2 className="text-2xl sm:text-3xl font-heading text-gray-900 mb-4">Authentic Recipes, Unmatched Quality</h2>
               <div className="space-y-3 text-sm text-gray-500 leading-relaxed">
-                <p>We combine Telugu heritage with expertise in pickling to create flavors that transport you to the heart of Andhra Pradesh. Every ingredient is sourced locally — fresh chilies from Guntur, raw mangoes from Rajahmundry, and pure gingelly oil from traditional cold-press mills.</p>
+                <p>We combine Telugu heritage with expertise in pickling to create flavors that transport you to the heart of Andhra Pradesh. Our ingredients come from Andhra: Guntur chillies, raw mangoes and cold-pressed gingelly oil.</p>
                 <p>Our pickles are crafted using time-honored recipes passed down through generations, with unwavering commitment to freshness and quality. We never use artificial preservatives, colors, or additives. The natural acidity from our traditional pickling process ensures a long shelf life without compromising taste or nutrition.</p>
                 <p>Each batch is handmade in small quantities so we can maintain rigorous quality control and ensure that every jar you receive is as fresh as the day it was made.</p>
               </div>
@@ -131,7 +131,7 @@ export default function AboutPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 12v9" />
                   </svg>
                 ),
-                title: 'No Preservatives',
+                title: 'No Artificial Preservatives',
                 desc: 'Only natural spices and cold-pressed oils. Zero artificial additives, colors, or flavor enhancers.',
               },
               {
@@ -149,8 +149,8 @@ export default function AboutPage() {
                     <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
                   </svg>
                 ),
-                title: 'Made in Andhra',
-                desc: 'Authentic Telugu heritage in every bite. Sourced directly from East Godavari artisans.',
+                title: 'Andhra Recipes',
+                desc: 'Made in Daman from East Godavari family recipes, with ingredients from Andhra.',
               },
             ].map((v) => (
               <div key={v.title} className="bg-white rounded-xl p-5 text-center border border-gray-100 hover:shadow-md transition-shadow">

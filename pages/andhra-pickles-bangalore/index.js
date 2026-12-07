@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Bangalore — Order Online | Andhra Store';
-const pageDesc  = 'Order authentic Andhra pickles with delivery to Bangalore in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no preservatives. Free shipping above ₹999.';
+const pageDesc  = 'Order authentic Andhra pickles with delivery to Bangalore in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no artificial preservatives. Free shipping above ₹999.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-bangalore`;
 
 const featuredProducts = [
@@ -134,7 +134,7 @@ export default function BangalorePage() {
       <div className="bg-olive-700 py-3">
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
-          <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
+          <div><p className="font-semibold">No Artificial Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
           <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Bangalore — 1500 km away</p></div>
           <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
@@ -183,8 +183,8 @@ export default function BangalorePage() {
           <SectionHeading label="Why Choose Us" title='Why Bangalore Customers Order from Andhra Store' id="why-heading" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: 'Andhra Recipes Not Adjusted', desc: 'Bangalore has a large South Indian food market but authentic Andhra pickle the way it is made in East Godavari is hard to find. We make the original version.' },
-              { title: 'No Preservatives', desc: 'Cold-pressed oil, Guntur chillies, rock salt and spices. The preservation comes from the ingredients, not from added chemicals.' },
+              { title: 'Andhra Recipes Not Adjusted', desc: 'Bangalore has a large South Indian food market but Andhra pickle made the East Godavari way is hard to find. We make it to the original family recipes.' },
+              { title: 'No Artificial Preservatives', desc: 'Cold-pressed oil, Guntur chillies, rock salt and spices. The preservation comes from the ingredients, not from added chemicals.' },
               { title: 'Popular with Telugu Families', desc: 'A large share of our Bangalore customers are Telugu-speaking families settled in the tech corridor. They know exactly what they are ordering and why.' },
               { title: 'Secure Packing', desc: 'Each jar is bubble-wrapped and boxed. We ship regularly to Bangalore and have refined the packing to handle the distance.' },
             ].map((w) => (

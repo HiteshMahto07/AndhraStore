@@ -82,8 +82,8 @@ export default function PodiDetail({ podi }) {
       a: "Shelf life is 2–3 months in an airtight container in a cool, dry place. Always use a dry spoon — moisture shortens shelf life significantly." },
     { q: `How do you use ${podi.name}?`,
       a: `Mix 1–2 teaspoons of ${podi.name} with hot rice and a drizzle of ghee or sesame oil. Also excellent as a dry dip alongside idli or dosa. Adjust quantity to your spice preference.` },
-    { q: `Does ${podi.name} contain preservatives?`,
-      a: `No — ${podi.name} is made without any artificial preservatives, colors, or flavor enhancers. Roasting and drying are the natural preservation methods.` },
+    { q: `Does ${podi.name} contain artificial preservatives?`,
+      a: `No. ${podi.name} is made without any artificial preservatives, colors, or flavor enhancers. Roasting and drying are the natural preservation methods.` },
   ]);
 
   const handleAddToCart = () => {
@@ -216,7 +216,7 @@ export default function PodiDetail({ podi }) {
 
               {/* Attribute pills */}
               <div className="flex flex-wrap gap-2 mb-6">
-                {['100g', 'No Preservatives', 'No Artificial Color', '3–7 Day Delivery', 'COD Available (+₹99)'].map(tag => (
+                {['100g', 'No Artificial Preservatives', 'No Artificial Color', '3–7 Day Delivery', 'COD Available (+₹99)'].map(tag => (
                   <span key={tag} className="text-[11px] font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">{tag}</span>
                 ))}
               </div>

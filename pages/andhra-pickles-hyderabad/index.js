@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Hyderabad — Order Online | Andhra Store';
-const pageDesc  = 'Order authentic Andhra pickles with delivery to Hyderabad. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Handcrafted in Daman with no preservatives. Free shipping above ₹999. 3–7 day delivery.';
+const pageDesc  = 'Order authentic Andhra pickles with delivery to Hyderabad. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Handcrafted in Daman with no artificial preservatives. Free shipping above ₹999. 3–7 day delivery.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-hyderabad`;
 
 const featuredProducts = [
@@ -134,7 +134,7 @@ export default function HyderabadPage() {
       <div className="bg-olive-700 py-3">
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
-          <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
+          <div><p className="font-semibold">No Artificial Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
           <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Hyderabad — 1100 km away</p></div>
           <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
@@ -185,7 +185,7 @@ export default function HyderabadPage() {
             {[
               { title: 'East Godavari Recipes', desc: 'Our founders are from Rajahmundry. The recipes for avakaya, gongura and kodi karam have not been modified for commercial scaling. Same proportions, same process.' },
               { title: 'Guntur Chilli Only', desc: 'We use actual Guntur red chillies in all our pickles. The heat is different. Anyone from Andhra will notice the difference immediately.' },
-              { title: 'No Preservatives', desc: 'Traditionally, Andhra pickles are preserved by salt and oil alone. That is how we make them. No sodium benzoate, no citric acid, no added colour.' },
+              { title: 'No Artificial Preservatives', desc: 'Traditionally, Andhra pickles are preserved by salt and oil alone. That is how we make them. No sodium benzoate, no citric acid, no added colour.' },
               { title: 'Ships to All of Hyderabad', desc: 'We deliver to all areas across Hyderabad and Secunderabad via our courier network, 3–7 days from Daman.' },
             ].map((w) => (
               <div key={w.title} className="rounded-xl border border-gray-100 bg-gray-50 p-5">

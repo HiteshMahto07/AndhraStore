@@ -166,7 +166,7 @@ export default function {fn}() {{
       <div className="bg-olive-700 py-3">
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
-          <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
+          <div><p className="font-semibold">No Artificial Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
           <div><p className="font-semibold">{c['days']}</p><p className="text-white/60">{city} — {c['km']} km away</p></div>
           <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
@@ -256,7 +256,7 @@ CITIES = [
   {
     'slug':'andhra-pickles-surat','fn_name':'SuratPage','city':'Surat',
     'title':'Andhra Pickles Delivery in Surat — Order Online | Andhra Store',
-    'desc':'Order authentic Andhra pickles with delivery to Surat. Our store is in Nani Daman, 80 km away. Mango Avakaya, Gongura, Chicken Pickle and more. No preservatives. Free shipping above ₹999.',
+    'desc':'Order authentic Andhra pickles with delivery to Surat. Our store is in Nani Daman, 80 km away. Mango Avakaya, Gongura, Chicken Pickle and more. No artificial preservatives. Free shipping above ₹999.',
     'h1a':'Andhra Pickles Delivered','h1b':'to Surat',
     'hero':'Our store is in Nani Daman, 80 km from Surat. We dispatch within 1–2 days, and orders arrive in 3–7 days.',
     'cta':'80 km from your door. Order today and it will be there tomorrow.',
@@ -272,7 +272,7 @@ CITIES = [
     ],
     'why':[
       ('80 km Away','No other Andhra pickle brand ships from closer to Surat. Shorter distance means fresher product when it reaches you.'),
-      ('No Preservatives','Cold-pressed oil, stone-ground spices, rock salt. No sodium benzoate, no artificial colour. The way it was always made.'),
+      ('No Artificial Preservatives','Cold-pressed oil, stone-ground spices, rock salt. No sodium benzoate, no artificial colour. The way it was always made.'),
       ('Gongura You Cannot Find Locally','Gongura sorrel leaf pickle is almost impossible to find in Gujarat. If you have had it before and missed it, this is where to order.'),
       ('Small Batch Made','We make in small batches every week. Not factory-produced. Each jar is packed and dispatched fresh.'),
     ],
@@ -281,9 +281,9 @@ CITIES = [
   {
     'slug':'andhra-pickles-pune','fn_name':'PunePage','city':'Pune',
     'title':'Andhra Pickles Delivery in Pune — Order Online | Andhra Store',
-    'desc':'Order authentic Andhra pickles with delivery to Pune in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no preservatives. Free shipping above ₹999.',
+    'desc':'Order authentic Andhra pickles with delivery to Pune in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no artificial preservatives. Free shipping above ₹999.',
     'h1a':'Authentic Andhra Pickles','h1b':'Delivered to Pune',
-    'hero':'We make and ship from Nani Daman. Pune orders arrive in 3–7 days. Mango Avakaya, Gongura, Chicken and 13 more varieties — all made without preservatives.',
+    'hero':'We make and ship from Nani Daman. Pune orders arrive in 3–7 days. Mango Avakaya, Gongura, Chicken and 13 more varieties — all made without artificial preservatives.',
     'cta':'Browse the full range and get authentic Andhra pickles delivered to your Pune address.',
     'km':330,'days':'3–7 Days',
     'areas':['Kothrud','Baner','Aundh','Wakad','Hinjewadi','Pimpri-Chinchwad','Hadapsar','Koregaon Park','Viman Nagar','Kharadi','Magarpatta','Sinhagad Road','Shivajinagar'],
@@ -297,7 +297,7 @@ CITIES = [
     ],
     'why':[
       ('Made in Daman','Our kitchen is in Nani Daman, not a factory in some distant city. Small operation, freshly made every week.'),
-      ('No Preservatives','Cold-pressed groundnut oil, Guntur red chillies, rock salt. Nothing else. Shelf life comes from the oil and salt, not from additives.'),
+      ('No Artificial Preservatives','Cold-pressed groundnut oil, Guntur red chillies, rock salt. Nothing else. Shelf life comes from the oil and salt, not from additives.'),
       ('Andhra Diaspora Favourite','A large number of our Pune customers are Andhra or Telangana families settled in the city. They know what real avakaya should taste like — and they keep coming back.'),
       ('Secure Packaging','Jars are bubble-wrapped individually and packed in sturdy boxes. We have had very few breakages in transit over hundreds of Pune orders.'),
     ],
@@ -306,7 +306,7 @@ CITIES = [
   {
     'slug':'andhra-pickles-ahmedabad','fn_name':'AhmedabadPage','city':'Ahmedabad',
     'title':'Andhra Pickles Delivery in Ahmedabad — Order Online | Andhra Store',
-    'desc':'Order authentic Andhra pickles with home delivery to Ahmedabad in 3–7 days. Mango Avakaya, Gongura, Chicken Pickle and more. Made fresh in Daman — only 350 km away. No preservatives.',
+    'desc':'Order authentic Andhra pickles with home delivery to Ahmedabad in 3–7 days. Mango Avakaya, Gongura, Chicken Pickle and more. Made fresh in Daman — only 350 km away. No artificial preservatives.',
     'h1a':'Andhra Pickles Delivered','h1b':'to Ahmedabad',
     'hero':'We ship from Nani Daman, 350 km from Ahmedabad. Orders arrive in 3–7 days. Authentic Andhra flavours that are genuinely hard to find in Gujarat.',
     'cta':'Order today. Delivered to Ahmedabad in 3–7 days from Daman.',
@@ -321,9 +321,9 @@ CITIES = [
       ('I want to send pickles as a gift to an Ahmedabad address. Is that possible?','Yes. Just enter the recipient address at checkout and we will ship directly to that Ahmedabad address. We can also add a note to the package.'),
     ],
     'why':[
-      ('Genuine Andhra Taste','These are not Gujarat-style pickles or adjusted-for-local-taste versions. This is actual Andhra avakaya, gongura and karam exactly as made in East Godavari.'),
+      ('Genuine Andhra Taste','These are not Gujarat-style pickles or adjusted-for-local-taste versions. This is Andhra avakaya, gongura and karam made to East Godavari family recipes.'),
       ('350 km Away','We are one of the closest authentic Andhra food sources to Ahmedabad. Orders placed today typically arrive the day after tomorrow.'),
-      ('No Preservatives','Cold-pressed oil, Guntur chillies, fenugreek, mustard — the original ingredients. No artificial preservatives or colour.'),
+      ('No Artificial Preservatives','Cold-pressed oil, Guntur chillies, fenugreek, mustard — the original ingredients. No artificial preservatives or colour.'),
       ('Good for Gifting','A jar of Mango Avakaya or Gongura makes a genuinely useful gift for anyone from the South settled in Ahmedabad. We pack securely for courier.'),
     ],
     'areaServed':['Ahmedabad','Gandhinagar','Anand'],
@@ -331,7 +331,7 @@ CITIES = [
   {
     'slug':'andhra-pickles-hyderabad','fn_name':'HyderabadPage','city':'Hyderabad',
     'title':'Andhra Pickles Delivery in Hyderabad — Order Online | Andhra Store',
-    'desc':'Order authentic Andhra pickles with delivery to Hyderabad. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Handcrafted in Daman with no preservatives. Free shipping above ₹999. 3–7 day delivery.',
+    'desc':'Order authentic Andhra pickles with delivery to Hyderabad. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Handcrafted in Daman with no artificial preservatives. Free shipping above ₹999. 3–7 day delivery.',
     'h1a':'Authentic Andhra Pickles','h1b':'Delivered to Hyderabad',
     'hero':'You know what real avakaya and gongura tastes like. So do we. Made in Nani Daman from the same East Godavari recipes. Orders delivered to Hyderabad in 3–7 days.',
     'cta':'Order today and get authentic Andhra flavours delivered to your Hyderabad address in 3–7 days.',
@@ -348,7 +348,7 @@ CITIES = [
     'why':[
       ('East Godavari Recipes','Our founders are from Rajahmundry. The recipes for avakaya, gongura and kodi karam have not been modified for commercial scaling. Same proportions, same process.'),
       ('Guntur Chilli Only','We use actual Guntur red chillies in all our pickles. The heat is different. Anyone from Andhra will notice the difference immediately.'),
-      ('No Preservatives','Traditionally, Andhra pickles are preserved by salt and oil alone. That is how we make them. No sodium benzoate, no citric acid, no added colour.'),
+      ('No Artificial Preservatives','Traditionally, Andhra pickles are preserved by salt and oil alone. That is how we make them. No sodium benzoate, no citric acid, no added colour.'),
       ('Ships to All of Hyderabad','We deliver to all areas across Hyderabad and Secunderabad via our courier network, 3–7 days from Daman.'),
     ],
     'areaServed':['Hyderabad','Secunderabad','Cyberabad'],
@@ -356,7 +356,7 @@ CITIES = [
   {
     'slug':'andhra-pickles-bangalore','fn_name':'BangalorePage','city':'Bangalore',
     'title':'Andhra Pickles Delivery in Bangalore — Order Online | Andhra Store',
-    'desc':'Order authentic Andhra pickles with delivery to Bangalore in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no preservatives. Free shipping above ₹999.',
+    'desc':'Order authentic Andhra pickles with delivery to Bangalore in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no artificial preservatives. Free shipping above ₹999.',
     'h1a':'Authentic Andhra Pickles','h1b':'Delivered to Bangalore',
     'hero':'Made in Nani Daman with East Godavari recipes. Mango Avakaya, Gongura Pachadi, Chicken Pickle and 13 more varieties — delivered to Bangalore in 3–7 days.',
     'cta':'Browse the full range and get authentic Andhra pickles delivered across Bangalore.',
@@ -371,8 +371,8 @@ CITIES = [
       ('Can I order multiple jars for my office in Whitefield?','Yes, you can order as many jars as you need. We will pack them securely and dispatch to your Whitefield address.'),
     ],
     'why':[
-      ('Andhra Recipes Not Adjusted','Bangalore has a large South Indian food market but authentic Andhra pickle the way it is made in East Godavari is hard to find. We make the original version.'),
-      ('No Preservatives','Cold-pressed oil, Guntur chillies, rock salt and spices. The preservation comes from the ingredients, not from added chemicals.'),
+      ('Andhra Recipes Not Adjusted','Bangalore has a large South Indian food market but Andhra pickle made the East Godavari way is hard to find. We make it to the original family recipes.'),
+      ('No Artificial Preservatives','Cold-pressed oil, Guntur chillies, rock salt and spices. The preservation comes from the ingredients, not from added chemicals.'),
       ('Popular with Telugu Families','A large share of our Bangalore customers are Telugu-speaking families settled in the tech corridor. They know exactly what they are ordering and why.'),
       ('Secure Packing','Each jar is bubble-wrapped and boxed. We ship regularly to Bangalore and have refined the packing to handle the distance.'),
     ],
@@ -381,9 +381,9 @@ CITIES = [
   {
     'slug':'andhra-pickles-delhi','fn_name':'DelhiPage','city':'Delhi NCR',
     'title':'Andhra Pickles Delivery in Delhi NCR — Order Online | Andhra Store',
-    'desc':'Order authentic Andhra pickles with delivery to Delhi NCR in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Handcrafted in Daman with no preservatives. Free shipping above ₹999.',
+    'desc':'Order authentic Andhra pickles with delivery to Delhi NCR in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Handcrafted in Daman with no artificial preservatives. Free shipping above ₹999.',
     'h1a':'Authentic Andhra Pickles','h1b':'Delivered to Delhi NCR',
-    'hero':'Made in Nani Daman with real Andhra recipes — Guntur chillies, raw mangoes from East Godavari, cold-pressed oil. Delivered to Delhi, Noida, Gurgaon and Faridabad in 3–7 days.',
+    'hero':'Made in Nani Daman with real Andhra recipes — Guntur chillies, raw mangoes from Andhra, cold-pressed oil. Delivered to Delhi, Noida, Gurgaon and Faridabad in 3–7 days.',
     'cta':'Order today and get genuine Andhra pickles delivered anywhere in Delhi NCR.',
     'km':1400,'days':'3–7 Days',
     'areas':['South Delhi','Dwarka','Rohini','Noida','Gurgaon','Faridabad','Lajpat Nagar','Saket','Vasant Kunj','Janakpuri','Pitampura','Greater Noida','Ghaziabad'],
@@ -397,7 +397,7 @@ CITIES = [
     ],
     'why':[
       ('Real Andhra Taste in Delhi','Andhra pickle bought in Delhi is usually a compromise — adjusted spice levels, different oil, generic packaging. We make the original version from East Godavari recipes.'),
-      ('No Preservatives','Cold-pressed oil and natural spices do the preservation. No sodium benzoate, no added colour, nothing artificial.'),
+      ('No Artificial Preservatives','Cold-pressed oil and natural spices do the preservation. No sodium benzoate, no added colour, nothing artificial.'),
       ('Popular with South Indian Expats','Delhi has a sizeable Telugu-speaking community in government, business and the tech sector. Many of our Delhi orders come from people who grew up eating proper avakaya and gongura.'),
       ('Secure Long-Distance Packing','1,400 km is a long way. We double-wrap each jar in bubble wrap and use rigid boxes specifically for long-distance orders.'),
     ],

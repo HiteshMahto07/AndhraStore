@@ -333,7 +333,7 @@ export const BLOG_POSTS = [
       },
       {
         type: "p",
-        text: "Some Andhra sweets were designed to nourish rather than just sweeten. Gond laddu uses puffed edible gum (roasted in ghee) with dry fruits, whole wheat, jaggery and dried ginger. Made for winter and traditionally given to new mothers for warmth and recovery. Post delivery laddu is a specific formula of gond, ajwain, dried ginger, dry fruits and ghee — a centuries-old postpartum recovery food.",
+        text: "Some Andhra sweets were designed to nourish rather than just sweeten. Gond laddu uses puffed edible gum (roasted in ghee) with dry fruits, whole wheat, jaggery and dried ginger. Made for winter and traditionally given to new mothers. Post delivery laddu is a specific formula of gond, ajwain, dried ginger, dry fruits and ghee — a centuries-old sweet for new mothers.",
       },
       {
         type: "p",

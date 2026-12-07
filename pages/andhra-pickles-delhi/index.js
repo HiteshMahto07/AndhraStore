@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Delhi NCR — Order Online | Andhra Store';
-const pageDesc  = 'Order authentic Andhra pickles with delivery to Delhi NCR in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Handcrafted in Daman with no preservatives. Free shipping above ₹999.';
+const pageDesc  = 'Order authentic Andhra pickles with delivery to Delhi NCR in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Handcrafted in Daman with no artificial preservatives. Free shipping above ₹999.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-delhi`;
 
 const featuredProducts = [
@@ -123,7 +123,7 @@ export default function DelhiPage() {
             Authentic Andhra Pickles<br />Delivered to Delhi NCR
           </h1>
           <p className="text-olive-200 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
-            Made in Nani Daman with real Andhra recipes — Guntur chillies, raw mangoes from East Godavari, cold-pressed oil. Delivered to Delhi, Noida, Gurgaon and Faridabad in 3–7 days.
+            Made in Nani Daman with real Andhra recipes — Guntur chillies, raw mangoes from Andhra, cold-pressed oil. Delivered to Delhi, Noida, Gurgaon and Faridabad in 3–7 days.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">Shop All Pickles</Link>
@@ -135,7 +135,7 @@ export default function DelhiPage() {
       <div className="bg-olive-700 py-3">
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
-          <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
+          <div><p className="font-semibold">No Artificial Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
           <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Delhi NCR — 1400 km away</p></div>
           <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
@@ -185,7 +185,7 @@ export default function DelhiPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { title: 'Real Andhra Taste in Delhi', desc: 'Andhra pickle bought in Delhi is usually a compromise — adjusted spice levels, different oil, generic packaging. We make the original version from East Godavari recipes.' },
-              { title: 'No Preservatives', desc: 'Cold-pressed oil and natural spices do the preservation. No sodium benzoate, no added colour, nothing artificial.' },
+              { title: 'No Artificial Preservatives', desc: 'Cold-pressed oil and natural spices do the preservation. No sodium benzoate, no added colour, nothing artificial.' },
               { title: 'Popular with South Indian Expats', desc: 'Delhi has a sizeable Telugu-speaking community in government, business and the tech sector. Many of our Delhi orders come from people who grew up eating proper avakaya and gongura.' },
               { title: 'Secure Long-Distance Packing', desc: '1,400 km is a long way. We double-wrap each jar in bubble wrap and use rigid boxes specifically for long-distance orders.' },
             ].map((w) => (

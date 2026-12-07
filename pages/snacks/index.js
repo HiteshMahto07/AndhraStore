@@ -202,7 +202,7 @@ export default function SnacksPage() {
           {/* Category info */}
           <div className="mt-12 grid sm:grid-cols-3 gap-4">
             {[
-              { icon: '🫙', title: 'No Preservatives', desc: 'All snacks made fresh with no artificial additives or preservatives.' },
+              { icon: '🫙', title: 'No Artificial Preservatives', desc: 'All snacks made fresh with no artificial additives or preservatives.' },
               { icon: '🌾', title: 'Traditional Recipes', desc: 'Authentic Andhra recipes passed down through generations in East Godavari.' },
               { icon: '🚚', title: 'Pan-India Delivery', desc: 'Delivered across India in 3–7 days. Packed to preserve freshness.' },
             ].map(card => (

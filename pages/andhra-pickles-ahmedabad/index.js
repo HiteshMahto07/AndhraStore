@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Ahmedabad — Order Online | Andhra Store';
-const pageDesc  = 'Order authentic Andhra pickles with home delivery to Ahmedabad in 3–7 days. Mango Avakaya, Gongura, Chicken Pickle and more. Made fresh in Daman — only 350 km away. No preservatives.';
+const pageDesc  = 'Order authentic Andhra pickles with home delivery to Ahmedabad in 3–7 days. Mango Avakaya, Gongura, Chicken Pickle and more. Made fresh in Daman — only 350 km away. No artificial preservatives.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-ahmedabad`;
 
 const featuredProducts = [
@@ -134,7 +134,7 @@ export default function AhmedabadPage() {
       <div className="bg-olive-700 py-3">
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
-          <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
+          <div><p className="font-semibold">No Artificial Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
           <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Ahmedabad — 350 km away</p></div>
           <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
@@ -183,9 +183,9 @@ export default function AhmedabadPage() {
           <SectionHeading label="Why Choose Us" title='Why Ahmedabad Customers Order from Andhra Store' id="why-heading" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: 'Genuine Andhra Taste', desc: 'These are not Gujarat-style pickles or adjusted-for-local-taste versions. This is actual Andhra avakaya, gongura and karam exactly as made in East Godavari.' },
+              { title: 'Genuine Andhra Taste', desc: 'These are not Gujarat-style pickles or adjusted-for-local-taste versions. This is Andhra avakaya, gongura and karam made to East Godavari family recipes.' },
               { title: '350 km Away', desc: 'We are one of the closest authentic Andhra food sources to Ahmedabad. Orders placed today typically arrive the day after tomorrow.' },
-              { title: 'No Preservatives', desc: 'Cold-pressed oil, Guntur chillies, fenugreek, mustard — the original ingredients. No artificial preservatives or colour.' },
+              { title: 'No Artificial Preservatives', desc: 'Cold-pressed oil, Guntur chillies, fenugreek, mustard — the original ingredients. No artificial preservatives or colour.' },
               { title: 'Good for Gifting', desc: 'A jar of Mango Avakaya or Gongura makes a genuinely useful gift for anyone from the South settled in Ahmedabad. We pack securely for courier.' },
             ].map((w) => (
               <div key={w.title} className="rounded-xl border border-gray-100 bg-gray-50 p-5">

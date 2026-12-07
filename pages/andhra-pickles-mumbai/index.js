@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = "Buy Andhra Pickles in Mumbai — Home Delivery | Andhra Store";
-const pageDesc = "Order authentic Andhra pickles with delivery to Mumbai. Mango Avakaya, Gongura Pachadi, Chicken Pickle & 11 more. Handcrafted in Daman. No preservatives. Free shipping above ₹999.";
+const pageDesc = "Order authentic Andhra pickles with delivery to Mumbai. Mango Avakaya, Gongura Pachadi, Chicken Pickle & 11 more. Handcrafted in Daman. No artificial preservatives. Free shipping above ₹999.";
 const pageUrl = `${SITE_URL}/andhra-pickles-mumbai`;
 
 const featuredProducts = [
@@ -98,7 +98,7 @@ const trustBadges = [
     ),
   },
   {
-    text: 'No Preservatives',
+    text: 'No Artificial Preservatives',
     sub: 'Pure & natural',
     icon: (
       <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} aria-hidden="true">
@@ -194,7 +194,7 @@ export default function MumbaiPage() {
             Authentic Andhra Pickles<br />Delivered to Mumbai
           </h1>
           <p className="text-olive-200 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
-            Handcrafted at our store in Nani Daman — just 180 km from Mumbai. Mango Avakaya, Gongura Pachadi, Chicken Pickle &amp; 11 more varieties. No preservatives. Free shipping above ₹999.
+            Handcrafted at our store in Nani Daman — just 180 km from Mumbai. Mango Avakaya, Gongura Pachadi, Chicken Pickle &amp; 11 more varieties. No artificial preservatives. Free shipping above ₹999.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">
@@ -281,8 +281,8 @@ export default function MumbaiPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { title: 'Closest to Mumbai', desc: 'Dispatched from Nani Daman — ~180 km away. Faster delivery, fresher pickles.' },
-              { title: 'No Preservatives', desc: 'Every jar is made fresh with cold-pressed oil and traditional spices. Nothing artificial.' },
-              { title: 'East Godavari Sourced', desc: 'Raw mangoes, gongura leaves, and spices sourced directly from East Godavari, Andhra Pradesh.' },
+              { title: 'No Artificial Preservatives', desc: 'Every jar is made fresh with cold-pressed oil and traditional spices. Nothing artificial.' },
+              { title: 'East Godavari Sourced', desc: 'Raw mangoes, gongura leaves and spices come from Andhra Pradesh.' },
               { title: 'Handmade in Small Batches', desc: 'We never mass-produce. Every batch is made by hand using stone-ground spices.' },
             ].map((w) => (
               <div key={w.title} className="rounded-xl border border-gray-100 bg-gray-50 p-5">

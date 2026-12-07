@@ -24,9 +24,9 @@ export async function getStaticProps({ params }) {
 
 const TRUST_BADGES = [
   { icon: '🚚', label: 'Free Delivery',      sub: 'On orders of ₹999+' },
-  { icon: '✅', label: 'No Preservatives',   sub: 'Verified Ingredients' },
+  { icon: '✅', label: 'No Artificial Preservatives',   sub: 'Verified Ingredients' },
   { icon: '🏺', label: 'Handcrafted',         sub: 'Small Batch' },
-  { icon: '↩️', label: '7-Day Returns',       sub: 'Easy Policy' },
+  { icon: '🛡️', label: 'Damage Refund',       sub: 'Report within 24 hrs' },
   { icon: '💵', label: 'COD Available',       sub: '+₹99 charge' },
 ];
 

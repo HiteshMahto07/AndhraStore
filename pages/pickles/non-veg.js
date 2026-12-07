@@ -53,7 +53,7 @@ const SPICE_COLORS = { 'extra-hot': 'text-red-600', 'hot': 'text-orange-500', 'm
 
 const pageTitle = "Non-Veg Andhra Pickles Online — Chicken, Mutton, Prawns & Fish | Andhra Store";
 const minPrice  = Math.min(...nonVegCards.map((p) => p.price));
-const pageDesc  = `Shop 4 authentic Andhra non-veg pickles — Chicken (kodi pachadi), Mutton, Prawns & Fish pickle. Handcrafted with no preservatives. 250g from ₹${minPrice}. Ships pan-India.`;
+const pageDesc  = `Shop 4 authentic Andhra non-veg pickles — Chicken (kodi pachadi), Mutton, Prawns & Fish pickle. Handcrafted with no artificial preservatives. 250g from ₹${minPrice}. Ships pan-India.`;
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -78,7 +78,7 @@ const itemListSchema = {
   "@context":    "https://schema.org",
   "@type":       "ItemList",
   name:          "Andhra Store — Non-Vegetarian Pickle Collection",
-  description:   "All 4 authentic handcrafted Andhra non-vegetarian pickles: Chicken, Mutton, Prawns, and Fish. Traditional East Godavari recipes, no preservatives.",
+  description:   "All 4 authentic handcrafted Andhra non-vegetarian pickles: Chicken, Mutton, Prawns, and Fish. Traditional East Godavari recipes, no artificial preservatives.",
   url:           `${SITE_URL}/pickles/non-veg`,
   numberOfItems: nonVegProducts.length,
   itemListElement: nonVegProducts.map((p, i) => ({
@@ -162,7 +162,7 @@ export default function NonVegPicklesPage() {
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <h1 className="text-3xl sm:text-4xl font-heading text-gray-900">Non-Veg Andhra Pickles</h1>
-              <p className="text-sm text-gray-500 mt-1.5 max-w-lg">4 authentic non-veg varieties — Chicken, Mutton, Prawns and Fish. Traditional East Godavari recipes with no preservatives.</p>
+              <p className="text-sm text-gray-500 mt-1.5 max-w-lg">4 authentic non-veg varieties — Chicken, Mutton, Prawns and Fish. Traditional East Godavari recipes with no artificial preservatives.</p>
             </div>
             <div className="relative">
               <label htmlFor="sort-nonveg" className="sr-only">Sort products</label>

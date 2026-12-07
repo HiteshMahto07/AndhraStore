@@ -22,15 +22,21 @@ export async function getStaticProps({ params }) {
   return { props: { item } };
 }
 
+// Sweets whose traditional recipe uses sugar (from their own descriptions in data/sweets.json).
+// Everything else is sweetened with jaggery and may say "no refined sugar".
+const SUGAR_SWEETS = new Set(['MadtaKaja', 'GulabPuvu', 'BoondiLaddu', 'MysorePak', 'RavaLaddu']);
+
 const TRUST_BADGES = [
   { icon: '🚚', label: 'Free Delivery',      sub: 'On orders of ₹999+' },
   { icon: '🍯', label: 'Pure Ingredients',   sub: 'No Refined Sugar*' },
   { icon: '🏺', label: 'Handcrafted',         sub: 'Small Batch' },
-  { icon: '↩️', label: '7-Day Returns',       sub: 'Easy Policy' },
+  { icon: '🛡️', label: 'Damage Refund',       sub: 'Report within 24 hrs' },
   { icon: '💵', label: 'COD Available',       sub: '+₹99 charge' },
 ];
 
 export default function SweetDetail({ item }) {
+  const usesSugar = SUGAR_SWEETS.has(item?.type);
+  const badges = TRUST_BADGES.map((b) => (b.label === 'Pure Ingredients' && usesSugar ? { ...b, sub: 'Traditional recipe' } : b));
   const { addToCart }   = useCart();
   const [qty, setQty]   = useState(1);
   const [added, setAdded] = useState(false);
@@ -72,7 +78,9 @@ export default function SweetDetail({ item }) {
     { q: `How long does ${item.name} last?`,
       a: item.storage || "Store in airtight container at room temperature. Check product label for exact shelf life." },
     { q: `Does ${item.name} use refined sugar?`,
-      a: "Most of our Andhra sweets use unrefined jaggery (bellam) as the primary sweetener rather than refined white sugar — preserving the molasses, minerals, and complex flavor of traditional recipes." },
+      a: SUGAR_SWEETS.has(item.type)
+        ? `Yes. ${item.name} is made with sugar, as the traditional recipe uses.`
+        : `No. ${item.name} is sweetened with unrefined jaggery (bellam), not refined white sugar.` },
     { q: `How is ${item.name} shipped without damage?`,
       a: "We pack all sweets with bubble wrap and rigid outer packaging to prevent breakage during transit. Orders are dispatched in 1–2 days and delivered across India in 3–7 days." },
   ]);
@@ -233,7 +241,7 @@ export default function SweetDetail({ item }) {
 
               {/* Trust badges */}
               <div className="grid grid-cols-2 gap-2.5 pt-1">
-                {TRUST_BADGES.map(b => (
+                {badges.map(b => (
                   <div key={b.label} className="flex items-center gap-2.5 bg-gray-50 rounded-xl px-3 py-2.5 border border-gray-100">
                     <span className="text-base flex-shrink-0">{b.icon}</span>
                     <div>
@@ -255,7 +263,7 @@ export default function SweetDetail({ item }) {
                 )}
                 <div className="flex gap-2 items-start">
                   <span className="font-medium text-gray-600 w-24 flex-shrink-0">Sweetener:</span>
-                  <span>Jaggery (unrefined) — no refined sugar*</span>
+                  <span>{usesSugar ? 'Sugar, as the traditional recipe uses' : 'Jaggery (unrefined), no refined sugar'}</span>
                 </div>
               </div>
             </div>

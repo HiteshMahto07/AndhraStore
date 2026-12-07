@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Pune — Order Online | Andhra Store';
-const pageDesc  = 'Order authentic Andhra pickles with delivery to Pune in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no preservatives. Free shipping above ₹999.';
+const pageDesc  = 'Order authentic Andhra pickles with delivery to Pune in 3–7 days. Mango Avakaya, Gongura Pachadi, Chicken Pickle and more. Made in Daman with no artificial preservatives. Free shipping above ₹999.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-pune`;
 
 const featuredProducts = [
@@ -122,7 +122,7 @@ export default function PunePage() {
             Authentic Andhra Pickles<br />Delivered to Pune
           </h1>
           <p className="text-olive-200 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
-            We make and ship from Nani Daman. Pune orders arrive in 3–7 days. Mango Avakaya, Gongura, Chicken and 13 more varieties — all made without preservatives.
+            We make and ship from Nani Daman. Pune orders arrive in 3–7 days. Mango Avakaya, Gongura, Chicken and 13 more varieties — all made without artificial preservatives.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/pickles" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-colors shadow-md">Shop All Pickles</Link>
@@ -134,7 +134,7 @@ export default function PunePage() {
       <div className="bg-olive-700 py-3">
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
-          <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
+          <div><p className="font-semibold">No Artificial Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
           <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Pune — 330 km away</p></div>
           <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
@@ -184,7 +184,7 @@ export default function PunePage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { title: 'Made in Daman', desc: 'Our kitchen is in Nani Daman, not a factory in some distant city. Small operation, freshly made every week.' },
-              { title: 'No Preservatives', desc: 'Cold-pressed groundnut oil, Guntur red chillies, rock salt. Nothing else. Shelf life comes from the oil and salt, not from additives.' },
+              { title: 'No Artificial Preservatives', desc: 'Cold-pressed groundnut oil, Guntur red chillies, rock salt. Nothing else. Shelf life comes from the oil and salt, not from additives.' },
               { title: 'Andhra Diaspora Favourite', desc: 'A large number of our Pune customers are Andhra or Telangana families settled in the city. They know what real avakaya should taste like — and they keep coming back.' },
               { title: 'Secure Packaging', desc: 'Jars are bubble-wrapped individually and packed in sturdy boxes. We have had very few breakages in transit over hundreds of Pune orders.' },
             ].map((w) => (

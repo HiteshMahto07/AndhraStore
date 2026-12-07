@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import { SITE_URL } from '@/lib/seo';
 
 const pageTitle = 'Andhra Pickles Delivery in Surat — Order Online | Andhra Store';
-const pageDesc  = 'Order authentic Andhra pickles with delivery to Surat. Our store is in Nani Daman, 80 km away. Mango Avakaya, Gongura, Chicken Pickle and more. No preservatives. Free shipping above ₹999.';
+const pageDesc  = 'Order authentic Andhra pickles with delivery to Surat. Our store is in Nani Daman, 80 km away. Mango Avakaya, Gongura, Chicken Pickle and more. No artificial preservatives. Free shipping above ₹999.';
 const pageUrl   = `${SITE_URL}/andhra-pickles-surat`;
 
 const featuredProducts = [
@@ -134,7 +134,7 @@ export default function SuratPage() {
       <div className="bg-olive-700 py-3">
         <div className="container-main grid grid-cols-2 md:grid-cols-4 gap-3 text-white text-xs">
           <div><p className="font-semibold">Handmade</p><p className="text-white/60">Traditional recipes</p></div>
-          <div><p className="font-semibold">No Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
+          <div><p className="font-semibold">No Artificial Preservatives</p><p className="text-white/60">Pure &amp; natural</p></div>
           <div><p className="font-semibold">3–7 Days</p><p className="text-white/60">Surat — 80 km away</p></div>
           <div><p className="font-semibold">Free Shipping</p><p className="text-white/60">On orders of ₹999+</p></div>
         </div>
@@ -184,7 +184,7 @@ export default function SuratPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { title: '80 km Away', desc: 'No other Andhra pickle brand ships from closer to Surat. Shorter distance means fresher product when it reaches you.' },
-              { title: 'No Preservatives', desc: 'Cold-pressed oil, stone-ground spices, rock salt. No sodium benzoate, no artificial colour. The way it was always made.' },
+              { title: 'No Artificial Preservatives', desc: 'Cold-pressed oil, stone-ground spices, rock salt. No sodium benzoate, no artificial colour. The way it was always made.' },
               { title: 'Gongura You Cannot Find Locally', desc: 'Gongura sorrel leaf pickle is almost impossible to find in Gujarat. If you have had it before and missed it, this is where to order.' },
               { title: 'Small Batch Made', desc: 'We make in small batches every week. Not factory-produced. Each jar is packed and dispatched fresh.' },
             ].map((w) => (

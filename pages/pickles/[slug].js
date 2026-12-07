@@ -26,93 +26,8 @@ import { buildProductSchema, buildBreadcrumbSchema, buildFaqSchema, buildSpeakab
 import { hasPouch, packagingPrice, packagingImages, PACKAGING_LABELS } from '@/lib/packaging';
 import { pushViewItem } from '@/lib/analytics';
 
-// ─── Nutrient highlights per product ─────────────────────────────────────────
-const nutrientMap = {
-  Chicken: [
-    { title: 'High Protein',    desc: 'Supports muscle growth and repair.'      },
-    { title: 'Iron Rich',       desc: 'Helps maintain healthy blood cells.'      },
-    { title: 'Vitamin B12',     desc: 'Essential for nerve function and energy.' },
-    { title: 'Omega-3',         desc: 'Supports heart and brain health.'         },
-  ],
-  Meat: [
-    { title: 'High Protein',    desc: 'Premium source of complete amino acids.'  },
-    { title: 'Iron & Zinc',     desc: 'Key minerals for immunity and energy.'    },
-    { title: 'Vitamin B12',     desc: 'Essential for nerve and red cell health.' },
-    { title: 'Creatine',        desc: 'Naturally occurring in mutton for energy.'},
-  ],
-  Prawns: [
-    { title: 'Lean Protein',    desc: 'High protein, low fat seafood source.'    },
-    { title: 'Omega-3',         desc: 'Supports heart function and brain health.'},
-    { title: 'Selenium',        desc: 'Powerful antioxidant mineral.'            },
-    { title: 'Iodine',          desc: 'Supports thyroid function.'               },
-  ],
-  Fish: [
-    { title: 'Omega-3 DHA/EPA', desc: 'Supports heart health and brain function.'},
-    { title: 'Vitamin D',       desc: 'Essential for bone health and immunity.'  },
-    { title: 'Selenium',        desc: 'Antioxidant protection for cells.'        },
-    { title: 'Vitamin B12',     desc: 'Nerve health and red blood cell support.' },
-  ],
-  Mango: [
-    { title: 'Vitamin C',       desc: 'Boosts immune system and skin health.'    },
-    { title: 'Antioxidants',    desc: 'Fights free radicals and inflammation.'   },
-    { title: 'Dietary Fiber',   desc: 'Aids digestion and gut health.'           },
-    { title: 'Vitamin A',       desc: 'Essential for good vision and immunity.'  },
-  ],
-  Gongura: [
-    { title: 'High Iron',       desc: 'Beneficial for managing anaemia.'         },
-    { title: 'Folic Acid',      desc: 'Essential for cell growth and DNA repair.'},
-    { title: 'Calcium',         desc: 'Supports bone strength and density.'      },
-    { title: 'Antioxidants',    desc: 'Neutralizes free radicals in the body.'   },
-  ],
-  Ginger: [
-    { title: 'Anti-Inflammatory', desc: 'Reduces inflammation and joint pain.'   },
-    { title: 'Digestive Aid',   desc: 'Supports healthy digestion naturally.'    },
-    { title: 'Antioxidants',    desc: 'Protects cells from oxidative stress.'    },
-    { title: 'Immunity Boost',  desc: 'Strengthens the immune system.'           },
-  ],
-  Garlic: [
-    { title: 'Allicin',         desc: 'Powerful antimicrobial compound.'         },
-    { title: 'Heart Health',    desc: 'Helps manage blood pressure levels.'      },
-    { title: 'Antioxidants',    desc: 'Supports cellular health and longevity.'  },
-    { title: 'Anti-Inflammatory', desc: 'Reduces chronic inflammation.'          },
-  ],
-  RedChilli: [
-    { title: 'Capsaicin',       desc: 'Boosts metabolism and reduces inflammation.'},
-    { title: 'Vitamin C',       desc: 'High dose from Guntur red chillies.'      },
-    { title: 'Antioxidants',    desc: 'Fights free radicals in the body.'        },
-    { title: 'Vitamin A',       desc: 'Supports vision and immune function.'     },
-  ],
-  Lemon: [
-    { title: 'Vitamin C',       desc: 'High dose from whole lemon with rind.'    },
-    { title: 'Flavonoids',      desc: 'Antioxidant compounds in lemon rind.'     },
-    { title: 'Digestive Aid',   desc: 'Natural aid for digestion and cleansing.' },
-    { title: 'Limonene',        desc: 'Bioactive compound with antimicrobial effects.'},
-  ],
-  Tomato: [
-    { title: 'Lycopene',        desc: 'Powerful antioxidant for heart health.'   },
-    { title: 'Vitamin C',       desc: 'Boosts immunity and skin health.'         },
-    { title: 'Potassium',       desc: 'Supports heart and muscle function.'      },
-    { title: 'Dietary Fiber',   desc: 'Promotes healthy digestion.'              },
-  ],
-  Amla: [
-    { title: 'Vitamin C',       desc: '20x more than orange — immune booster.'   },
-    { title: 'Antioxidants',    desc: 'Polyphenols for cellular protection.'     },
-    { title: 'Tannins',         desc: 'Supports liver health and digestion.'     },
-    { title: 'Anti-Aging',      desc: 'Gallic acid for cellular longevity.'      },
-  ],
-  Curry: [
-    { title: 'Vitamins A–E',    desc: 'Full spectrum of fat-soluble vitamins.'   },
-    { title: 'Alkaloids',       desc: 'Carbazole compounds with antibacterial properties.'},
-    { title: 'Iron',            desc: 'Supports healthy blood cell production.'  },
-    { title: 'Calcium',         desc: 'Supports bone density and strength.'      },
-  ],
-  GreenChilli: [
-    { title: 'Capsaicin',       desc: 'Fresh capsaicin for metabolism support.'  },
-    { title: 'Vitamin C',       desc: 'Higher in fresh chillies than dried.'     },
-    { title: 'Vitamin K',       desc: 'Supports bone health and blood clotting.' },
-    { title: 'Antioxidants',    desc: 'Fights free radicals in the body.'        },
-  ],
-};
+// "% OFF" badge from the struck-through MRP (price × 1.2), rounded like the listing pages.
+const discountPct = (price) => { const mrp = Math.round(price * 1.2); return Math.round(((mrp - price) / mrp) * 100); };
 
 const processSteps = [
   { icon: '🌱', label: 'Sourced'   },
@@ -216,7 +131,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
     setTimeout(() => setAdded(false), 2000);
   };
 
-  const nutrients       = nutrientMap[type] || [];
   const seoName         = PRODUCT_SEO_NAMES[type]  || pickle.name;
   const localName       = PRODUCT_LOCAL_NAMES[type] || '';
   const shortDesc       = pickle.shortDesc || PRODUCT_SHORT_DESCS[type] || pickle.desc?.slice(0, 100);
@@ -247,7 +161,8 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
     additionalProp: [
       { "@type": "PropertyValue", name: "Spice Level",  value: spice.label     },
       { "@type": "PropertyValue", name: "Net Weight",   value: attrs.netWeight },
-      { "@type": "PropertyValue", name: "Origin",       value: attrs.origin    },
+      { "@type": "PropertyValue", name: "Made In",      value: "Daman"         },
+      { "@type": "PropertyValue", name: "Recipe From",  value: attrs.origin    },
       { "@type": "PropertyValue", name: "Oil Type",     value: attrs.oilType   },
     ],
     sku,
@@ -275,8 +190,8 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
       a: `${seoName} is rated ${spice.label} on our spice scale. ${spice.label === 'Extra Hot' ? 'This pickle uses Guntur red chillies and is not recommended for low heat tolerance.' : spice.label === 'Hot' ? 'It has bold traditional Andhra heat balanced with the main ingredient flavour.' : 'It has a moderate Andhra-style heat that most palates can enjoy comfortably.'}`,
     },
     {
-      q: `Does ${seoName} contain preservatives?`,
-      a: `No — ${seoName} is made without any artificial preservatives, colors, or flavor enhancers. The cold-pressed oil and spice base act as natural preservatives.`,
+      q: `Does ${seoName} contain artificial preservatives?`,
+      a: `No. ${seoName} is made without any artificial preservatives, colors, or flavor enhancers. The cold-pressed oil and spice base act as natural preservatives.`,
     },
   ];
 
@@ -432,7 +347,8 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
               <div className="flex items-baseline gap-3">
                 <span className="text-3xl font-bold text-gray-900">₹{price}</span>
                 <span className="text-sm text-gray-400 line-through">₹{Math.round(price * 1.2)}</span>
-                <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-md">20% OFF</span>
+                {/* Computed from the MRP shown, same as the listing pages (MRP = price × 1.2 → 17% off) */}
+                <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-md">{discountPct(price)}% OFF</span>
               </div>
 
               {/* Short description */}
@@ -442,7 +358,7 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
               <div className="flex flex-wrap gap-2">
                 {[
                   { label: '250g Base',         icon: '⚖️' },
-                  { label: 'No Preservatives',  icon: '✅' },
+                  { label: 'No Artificial Preservatives',  icon: '✅' },
                   { label: '3–7 Day Delivery',  icon: '🚚' },
                   { label: attrs.oilType || 'Cold-Pressed Oil', icon: '🫙' },
                   { label: 'COD Available (+₹99)', icon: '💵' },
@@ -523,33 +439,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
         </div>
       </section>
 
-      {/* ═══ NUTRIENT HIGHLIGHTS ═══ */}
-      {nutrients.length > 0 && (
-        <section className="bg-white border-t border-gray-100" aria-labelledby="nutrient-heading">
-          <div className="container-main py-8 md:py-10">
-            <div className="bg-cream rounded-2xl p-6 md:p-8">
-              <div className="flex items-center gap-2 mb-6">
-                <svg className="w-5 h-5 text-olive-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
-                </svg>
-                <h2 id="nutrient-heading" className="text-lg font-heading font-bold text-gray-900 uppercase tracking-wide">Nutrient Highlights</h2>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {nutrients.map((n, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <span className="flex-shrink-0 w-7 h-7 rounded-full bg-olive-600 text-white text-xs font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
-                    <div>
-                      <h4 className="text-sm font-bold text-gray-800">{n.title}</h4>
-                      <p className="text-xs text-gray-500">{n.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ═══ DESCRIPTION + DETAILS ═══ */}
       <section className="bg-white" aria-labelledby="product-desc-heading">
         <div className="container-main pb-8 md:pb-10">
@@ -590,10 +479,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
                 ),
               },
               {
-                title: 'Health Benefits',
-                content: <p className="text-sm text-gray-500 leading-relaxed">{pickle.benefits}</p>,
-              },
-              {
                 title: 'Storage Instructions',
                 content: <p className="text-sm text-gray-500 leading-relaxed">{pickle.storage}</p>,
               },
@@ -605,9 +490,10 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
                       ['SKU',           sku                               ],
                       ['Net Weight',    '250g / 500g / 1kg'               ],
                       ...(offersPouch ? [['Packaging', 'Glass jar or stand-up pouch']] : []),
-                      ['Origin',        attrs.origin || 'East Godavari'   ],
+                      ['Made In',       'Daman'                           ],
+                      ['Recipe From',   attrs.origin || 'East Godavari'   ],
                       ['Oil Type',      attrs.oilType || 'Cold-Pressed'   ],
-                      ['Preservatives', 'None'                            ],
+                      ['Artificial Preservatives', 'None'                 ],
                       ['Shelf Life',    `${attrs.shelfLife || '12 months'} (unopened)`],
                       ['Diet Type',     pickle.category === 'veg' ? '🟢 Vegetarian' : '🔴 Non-Vegetarian'],
                       ['Spice Level',   spice.label                       ],
@@ -697,7 +583,6 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-4">
               {crossSellItems.map((p) => {
-                const origPrice = Math.round(p.amount * 1.2);
                 return (
                   <Link key={p.type} href={`/pickles/${TYPE_TO_SLUG[p.type]}`}
                     className="bg-white rounded-xl border border-gray-100 overflow-hidden group hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
@@ -717,7 +602,7 @@ export default function PickleDetail({ type, pickle, initialPackaging = 'glass' 
                       <p className="text-[10px] text-gray-400 mt-0.5">250g</p>
                       <div className="flex items-baseline justify-between mt-1.5">
                         <span className="text-sm font-extrabold text-gray-900">₹{p.amount}</span>
-                        <span className="text-[9px] font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded">20% OFF</span>
+                        <span className="text-[9px] font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded">{discountPct(p.amount)}% OFF</span>
                       </div>
                     </div>
                   </Link>

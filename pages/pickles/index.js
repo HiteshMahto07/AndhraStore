@@ -80,7 +80,7 @@ const pageTitle = "Andhra Pickles Online — Shop 16 Authentic Pickles | Andhra 
 // Lowest and highest 250g prices across glass + pouch cards — derived, never hard-coded.
 const minPrice  = Math.min(...allCards.map((p) => p.price));
 const maxPrice  = Math.max(...allCards.map((p) => p.price));
-const pageDesc  = `Shop 16 authentic Andhra pickles online — Mango Avakaya, Gongura, Tamarind, Karela, Chicken & more. Handcrafted with no preservatives. 250g from ₹${minPrice}. Ships pan-India.`;
+const pageDesc  = `Shop 16 authentic Andhra pickles online — Mango Avakaya, Gongura, Tamarind, Karela, Chicken & more. Handcrafted with no artificial preservatives. 250g from ₹${minPrice}. Ships pan-India.`;
 
 const shopSchema = {
   "@context": "https://schema.org",
@@ -104,7 +104,7 @@ const itemListSchema = {
   "@context":    "https://schema.org",
   "@type":       "ItemList",
   name:          "Andhra Store — Full Pickle Collection",
-  description:   "All 16 authentic handcrafted Andhra pickles. Vegetarian and non-vegetarian varieties. No preservatives.",
+  description:   "All 16 authentic handcrafted Andhra pickles. Vegetarian and non-vegetarian varieties. No artificial preservatives.",
   url:           `${SITE_URL}/pickles`,
   numberOfItems: allProducts.length,
   itemListElement: allProducts.map((p, i) => ({
@@ -265,7 +265,7 @@ export default function ShopPage() {
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <h1 className="text-3xl sm:text-4xl font-heading text-gray-900">Andhra Pickles Online</h1>
-              <p className="text-sm text-gray-500 mt-1.5 max-w-xl">14 authentic varieties — Mango Avakaya, Gongura, Chicken, Prawns, and more. No preservatives. Ships pan-India.</p>
+              <p className="text-sm text-gray-500 mt-1.5 max-w-xl">14 authentic varieties — Mango Avakaya, Gongura, Chicken, Prawns, and more. No artificial preservatives. Ships pan-India.</p>
             </div>
             <div className="flex items-center gap-3">
               <button id="mobile-filter-toggle" onClick={() => setShowMobileFilter(true)}
