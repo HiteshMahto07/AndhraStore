@@ -38,7 +38,7 @@ const localBusinessSchema = {
   email: "Andhrastore.india@gmail.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Maharaja Complex, Jetty Road, Near Night Street, Opposite Police Station",
+    streetAddress: "Vikas Enclave, Shop No-06",
     addressLocality: "Nani Daman",
     addressRegion: "Dadra and Nagar Haveli and Daman and Diu",
     postalCode: "396210",

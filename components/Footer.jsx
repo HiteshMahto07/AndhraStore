@@ -104,7 +104,7 @@ export default function Footer() {
               <p>
                 <a href="mailto:Andhrastore.india@gmail.com" className="hover:text-brand-400 transition-colors">📧 Andhrastore.india@gmail.com</a>
               </p>
-              <p>📍 Nani Daman, Daman &amp; Diu</p>
+              <p>📍 Vikas Enclave, Shop No-06, Nani Daman, Daman &amp; Diu 396210</p>
             </address>
           </div>
         </div>
@@ -113,7 +113,14 @@ export default function Footer() {
       <div className="border-t border-gray-800">
         <div className="container-main py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-gray-500">
           <p>© {new Date().getFullYear()} Andhra Store. All rights reserved.</p>
-          <p>Made with ❤️ in Andhra Pradesh</p>
+          <p>Made with ❤️ in Daman, from East Godavari family recipes</p>
+        </div>
+        <div className="container-main pb-4 text-[11px] text-gray-500 text-center sm:text-left leading-relaxed">
+          <p>
+            M/S Andhra Store (Proprietor: V Siddhardha Mune)
+            {' · '}FSSAI Reg. No. 23223002000310
+            {' · '}GSTIN 26BURPM3959E1Z4
+          </p>
         </div>
       </div>
     </footer>
