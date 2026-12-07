@@ -63,7 +63,7 @@ const sections = [
       {
         step: '04',
         title: 'Refund is initiated',
-        desc: 'Once we approve your claim, we start the refund within 1 business day. Cash on delivery orders are refunded by bank transfer; orders paid online go back to the original payment method.',
+        desc: 'Once we approve your claim, we start the refund within 1 business day. Cash on delivery orders are refunded by UPI or bank transfer, whichever you prefer; orders paid online go back to the original payment method.',
       },
     ],
   },
@@ -90,7 +90,7 @@ const sections = [
     title: 'Refund Timeline',
     content: [
       'Approved refunds are processed within 1 business day of approval.',
-      'Cash on delivery orders are refunded by bank transfer. We will ask for your account details on WhatsApp or email.',
+      'Cash on delivery orders are refunded by UPI or bank transfer, whichever you prefer. We will ask for your UPI ID or account details on WhatsApp or email.',
       'Orders paid online are refunded to the original payment method (UPI, card or net banking). The money usually reaches your account within 5–7 business days, depending on your bank.',
       'We will notify you via email and WhatsApp as soon as your refund has been initiated.',
       'If you have not received your refund within 7 business days, contact us with your order ID and we will look into it.',
